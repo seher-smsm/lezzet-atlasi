@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Lezzet Atlası | Ana Yemekler</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+.detay{
+display:none;
+margin-top:15px;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(120deg,#fdfbfb,#ebedee);
+}
+
+header{
+background:linear-gradient(120deg,#8e0e00,#1f1c18);
+color:white;
+padding:70px 20px;
+text-align:center;
+}
+
+header h1{font-size:52px;margin-bottom:10px}
+header p{opacity:.9}
+
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+padding:40px;
+max-width:1300px;
+margin:auto;
+}
+
+.card{
+background:white;
+border-radius:22px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+padding:22px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.02);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:18px;
+}
+
+.card h2{
+color:#ff6f00;
+margin-top:15px;
+}
+
+.card h3{
+margin-bottom:5px;
+color:#444;
+}
+
+.card ul{
+padding-left:18px;
+}
+
+.card p{
+color:#555;
+line-height:1.6;
+}
+
+button{
+margin:8px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#fff;
+color:#ff6f00;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(0,0,0,.2);
+}
+button:hover{
+background:#ff6f00;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🍽️ Lezzet Atlası</h1>
+<div style="text-align:center;margin-top:20px;">
+<button onclick="filtre('Ana Yemek')">Ana Yemek</button>
+<button onclick="filtre('Çorba')">Çorba</button>
+<button onclick="filtre('Tatlı')">Tatlı</button>
+<button onclick="filtre('Hamur')">Hamur</button>
+<button onclick="filtre('')">Tümü</button>
+</div>
+
+</header>
+
+
+
+<div class="container" id="sonuc"></div>
+
+<script>
+const tarifler = [
+
+
+{
+ad:"Karnıyarık",
+kat:"Ana Yemek",
+res:"https://images.pexels.com/photos/18126188/pexels-photo-18126188.png",
+mal:[
+"6 adet orta boy patlıcan",
+"3 yemek kaşığı zeytinyağı",
+"1 adet büyük boy kuru soğan",
+"2 adet yeşil biber",
+"(iç harcı için)",
+"350 gram kıyma",
+"2 diş sarımsak",
+"1/2 tatlı kaşığı biber salçası",
+"1/2 tatlı kaşığı domates salçası",
+"1 çay kaşığı tuz",
+"1 çay kaşığı karabiber",
+"2 adet domates",
+"6 adet orta boy yeşil sivri biber",
+"1 avuç maydanoz",
+],
+tar: ["Patlıcanları alacalı soyup ortadan yarın ve tuzlu suda 20 dakika bekletin.",
+    "Patlıcanları kurulayıp zeytinyağında hafifçe kızartın.",
+    "Soğanları doğrayıp tavada kavurun, kıymayı ekleyin.",
+    "Biber, sarımsak, salçalar ve domatesi ekleyip pişirin.",
+    "Baharatları ve ince doğranmış maydanozu ekleyin.",
+    "Patlıcanların ortasını açıp iç harcı doldurun.",
+    "Üzerine biber ve domates koyup fırında 180°C’de 25–30 dakika pişirin.",
+]
+
+},
+
+{
+ad:"Mantı",
+kat:"Ana Yemek",
+res:"https://images.pexels.com/photos/35142517/pexels-photo-35142517.jpeg",
+mal:[
+"3 su bardağı un",
+    "1 adet yumurta",
+    "1 çay kaşığı tuz",
+    "1 su bardağı ılık su",
+    "250 gram kıyma",
+    "1 adet küçük boy kuru soğan",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı pul biber",
+    "1 çay kaşığı tuz",
+    "2 su bardağı yoğurt",
+    "2 diş sarımsak",
+    "2 yemek kaşığı tereyağı",
+    "1 tatlı kaşığı toz kırmızı biber"
+],
+tar:[
+    "Unu yoğurma kabına alın, yumurta, tuz ve suyu ekleyerek sert bir hamur yoğurun.",
+    "Hamuru bezelere ayırın ve ince olacak şekilde açın.",
+    "Kıyma, rendelenmiş soğan, tuz ve baharatları karıştırarak iç harcı hazırlayın.",
+    "Hamuru küçük kareler halinde kesin, ortasına iç harç koyup mantı şeklinde kapatın.",
+    "Kaynar tuzlu suda mantıları haşlayın.",
+    "Yoğurt ve sarımsağı karıştırarak sosu hazırlayın.",
+    "Tereyağını eritip kırmızı biber ekleyin.",
+    "Haşlanan mantının üzerine önce yoğurt, sonra tereyağlı sos dökerek servis edin."
+  ]
+},
+
+{
+ad:"Tavuk Sote",
+kat:"Ana Yemek",
+res:"https://images.pexels.com/photos/718742/pexels-photo-718742.jpeg",
+mal:[
+    "500 gram tavuk göğsü",
+    "2 yemek kaşığı sıvı yağ",
+    "1 adet orta boy kuru soğan",
+    "2 adet yeşil biber",
+    "1 adet kırmızı biber",
+    "2 adet domates",
+    "2 diş sarımsak",
+    "1 yemek kaşığı domates salçası",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı pul biber",
+    "1 çay kaşığı kekik"
+],
+tar:[
+    "Tavuk göğsünü kuşbaşı şeklinde doğrayın.",
+    "Tavaya sıvı yağı alın ve tavukları ekleyip suyunu salıp çekene kadar kavurun.",
+    "Doğranmış soğanı ekleyip pembeleşene kadar pişirin.",
+    "Biberleri ve sarımsağı ekleyip birkaç dakika kavurun.",
+    "Kabuğu soyulmuş ve doğranmış domatesleri ve salçayı ekleyin.",
+    "Tuz ve baharatları ekleyip karıştırın.",
+    "Kısık ateşte 10–15 dakika pişirip sıcak servis edin."
+  ]
+},
+
+{
+ad:"Köfte",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/1472363341/tr/foto%C4%9Fraf/traditional-turkish-food-turkish-meatballs-turkish-name-akcaabat-kofte.jpg?s=612x612&w=0&k=20&c=ItMGpCJXgI3u3hWe5CJHMQDptTlv5NUmDYjg4o8RL0U=",
+mal:[
+"500 gram dana kıyma",
+    "1 adet orta boy kuru soğan",
+    "1 su bardağı bayat ekmek içi",
+    "1 adet yumurta",
+    "2 diş sarımsak",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kimyon",
+    "1 çay kaşığı pul biber",
+    "2 yemek kaşığı sıvı yağ"
+  ],
+  tar: [
+    "Kuru soğanı rendeleyin ve suyunu hafifçe sıkın.",
+    "Kıyma, ekmek içi, yumurta, sarımsak ve baharatları yoğurma kabına alın.",
+    "Tüm malzemeleri iyice yoğurarak köfte harcını hazırlayın.",
+    "Harcı ceviz büyüklüğünde parçalara ayırıp köfte şekli verin.",
+    "Tavada veya ızgarada az yağ ile köfteleri pişirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"İçli Köfte",
+kat:"Ana Yemek",
+res:"https://images.pexels.com/photos/30729163/pexels-photo-30729163.jpeg",
+mal:[
+"2 su bardağı ince bulgur",
+    "1 su bardağı irmik",
+    "1 adet yumurta",
+    "1 çay kaşığı tuz",
+    "1 su bardağı sıcak su",
+    "3 yemek kaşığı un",
+    "300 gram kıyma",
+    "1 adet büyük boy kuru soğan",
+    "2 yemek kaşığı sıvı yağ",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı pul biber",
+    "1 çay kaşığı kimyon",
+    "1 avuç ince doğranmış maydanoz"
+  ],
+  tar: [
+    "İnce bulguru ve irmiği sıcak suyla ıslatıp üzerini kapatın.",
+    "Yumuşayan bulgura yumurta, tuz ve unu ekleyip yoğurun.",
+    "Soğanı ince doğrayıp yağda kavurun, kıymayı ekleyin.",
+    "Baharatları ve maydanozu ekleyip iç harcı hazırlayın.",
+    "Bulgurlu harçtan ceviz büyüklüğünde parçalar alıp içini açın.",
+    "İç harcı koyup kapatın ve köfte şekli verin.",
+    "Kızgın yağda altın rengini alana kadar kızartın.",
+    "Sıcak olarak servis edin."
+  ]
+}
+,
+{
+ad:"Et Sote",
+kat:"Ana Yemek",
+res:"https://images.pexels.com/photos/34251051/pexels-photo-34251051.jpeg",
+mal:[
+"500 gram dana kuşbaşı et",
+    "2 yemek kaşığı sıvı yağ",
+    "1 adet büyük boy kuru soğan",
+    "2 diş sarımsak",
+    "1 adet kırmızı biber",
+    "1 adet yeşil biber",
+    "2 adet domates",
+    "1 yemek kaşığı domates salçası",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı pul biber",
+    "1 çay kaşığı kekik"
+  ],
+  tar: [
+    "Tencereye sıvı yağı alın ve kuşbaşı doğranmış eti yüksek ateşte kavurun.",
+    "Et suyunu salıp çekene kadar pişirin.",
+    "Doğranmış soğan ve sarımsağı ekleyip pembeleşene kadar kavurun.",
+    "Biberleri ekleyip birkaç dakika daha soteleyin.",
+    "Kabukları soyulmuş ve doğranmış domatesleri ve salçayı ekleyin.",
+    "Tuz ve baharatları ekleyip karıştırın.",
+    "Kısık ateşte 15–20 dakika pişirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Fırında Tavuk",
+kat:"Ana Yemek",
+res:"https://images.pexels.com/photos/6210876/pexels-photo-6210876.jpeg",
+mal:[
+"1 adet bütün tavuk (yaklaşık 1,5 kg)",
+    "3 yemek kaşığı zeytinyağı",
+    "2 diş sarımsak",
+    "1 tatlı kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber",
+    "1 çay kaşığı kekik",
+    "1 adet limon",
+    "1 adet soğan",
+    "2 adet havuç",
+    "2 adet patates"
+  ],
+  tar: [
+    "Fırını 200°C’ye ısıtın.",
+    "Tavuğu temizleyip yıkayın ve kurulayın.",
+    "Zeytinyağı, ezilmiş sarımsak, tuz, karabiber, kırmızı biber ve kekikle marine edin.",
+    "Limonu dilimleyip tavuğun içine ve üzerine yerleştirin.",
+    "Soğan, havuç ve patatesleri doğrayıp tavuğun etrafına yerleştirin.",
+    "Tavuğu fırın tepsisine koyun ve önceden ısıtılmış fırında yaklaşık 1 saat 15 dakika pişirin.",
+    "Arada tavuğun üzerine çıkan sosu gezdirin.",
+    "Altın rengi alıp içi tamamen piştiğinde fırından çıkarın ve sıcak servis edin."
+  ]
+},
+
+{
+ad:"Tas Kebabı",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/1047685376/tr/foto%C4%9Fraf/patates-bezelye-ve-domates-beyaz-bir-plaka-ile-t%C3%BCrk-geleneksel-tas-kebab%C4%B1.jpg?s=612x612&w=0&k=20&c=qBRzBvf-k1jTh9ejl5GtLUFHXXyWw6sCMXgrnfVT0JQ=",
+mal:[
+"500 gram kuşbaşı dana eti",
+    "2 yemek kaşığı sıvı yağ",
+    "1 adet büyük boy kuru soğan",
+    "2 diş sarımsak",
+    "2 adet domates",
+    "2 adet yeşil biber",
+    "1 yemek kaşığı domates salçası",
+    "1 tatlı kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı pul biber",
+    "1 çay kaşığı kekik",
+    "1 su bardağı su"
+  ],
+  tar: [
+    "Tencereye sıvı yağı alın ve kuşbaşı doğranmış eti yüksek ateşte kavurun.",
+    "Et suyunu salıp çekene kadar pişirin.",
+    "Doğranmış soğan ve sarımsağı ekleyip pembeleşene kadar kavurun.",
+    "Biberleri ve doğranmış domatesleri ekleyin.",
+    "Domates salçası, tuz ve baharatları ekleyip karıştırın.",
+    "Üzerine suyu ilave edin ve tencerenin kapağını kapatın.",
+    "Kısık ateşte 30–40 dakika pişirin, etler iyice yumuşayınca ocaktan alın.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Sebzeli Güveç",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/836068796/tr/foto%C4%9Fraf/sa%C4%9Fl%C4%B1kl%C4%B1-vejetaryen-yemek-bah%C3%A7e-sebze-ihtiva-eder-sebze-ratatouille-ve-k%C4%B1zarm%C4%B1%C5%9F-ekmek-mavi.jpg?s=612x612&w=0&k=20&c=XpygHuVS87WX0OGT88_4ZhjtCyTrsm_DJC7n-cVamLU=",
+mal:[
+"2 yemek kaşığı zeytinyağı",
+    "1 adet kuru soğan",
+    "2 diş sarımsak",
+    "1 adet patlıcan",
+    "1 adet kabak",
+    "2 adet havuç",
+    "2 adet domates",
+    "1 adet kırmızı biber",
+    "1 adet yeşil biber",
+    "1 tatlı kaşığı domates salçası",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kekik",
+    "1 su bardağı su",
+    "1 avuç taze maydanoz"
+  ],
+  tar: [
+    "Fırını 180°C’ye ısıtın.",
+    "Geniş bir tavada zeytinyağını ısıtın, doğranmış soğan ve sarımsağı kavurun.",
+    "Doğranmış patlıcan, kabak, havuç ve biberleri ekleyip birkaç dakika soteleyin.",
+    "Doğranmış domatesleri ve salçayı ekleyip karıştırın.",
+    "Tuz, karabiber ve kekiki ekleyin, suyu ilave edin.",
+    "Tüm sebzeleri güveç kaplarına veya fırın kabına aktarın.",
+    "Önceden ısıtılmış fırında 30–35 dakika pişirin.",
+    "Üzerine doğranmış maydanoz serperek sıcak servis edin."
+  ]
+},
+
+{
+ad:"İmam Bayıldı",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/629390610/tr/foto%C4%9Fraf/imam-bayildi-with-vegetables-and-sesame-close-up-horizontal.jpg?s=612x612&w=0&k=20&c=voLEoFwFT91dV6PRImdKwWwTHaL8dDvBiy6-VmEDtgY=",
+mal:[
+"4 adet orta boy patlıcan",
+    "3 yemek kaşığı zeytinyağı",
+    "1 adet büyük boy kuru soğan",
+    "2 diş sarımsak",
+    "2 adet domates",
+    "1 adet yeşil biber",
+    "1 tatlı kaşığı şeker",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı kırmızı toz biber",
+    "1 avuç taze maydanoz"
+  ],
+  tar: [
+    "Patlıcanları alacalı soyun ve ortadan ikiye kesin.",
+    "Tuzlu suda 15 dakika bekletip kurulayın.",
+    "Zeytinyağında patlıcanları her iki tarafı hafifçe kızarana kadar kavurun ve yağını süzün.",
+    "Aynı tavada doğranmış soğan ve sarımsağı kavurun.",
+    "Doğranmış biber ve domatesleri ekleyin, şeker ve baharatları katın ve 5–10 dakika pişirin.",
+    "Patlıcanların içine hazırladığınız harcı doldurun.",
+    "Üzerine biraz zeytinyağı gezdirip 180°C’de fırında 20–25 dakika pişirin.",
+    "Fırından çıktıktan sonra doğranmış maydanoz ile süsleyerek servis edin."
+  ]
+},
+{
+ad:"Kuru Fasulye",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/1465235988/tr/foto%C4%9Fraf/closeup-shot-of-beans-pottage-rioja-with-bacon-and-sausage-on-a-bowl.jpg?s=612x612&w=0&k=20&c=3wx0-Nhi2tAmdP32mCqNZuzbL7dny5Cad_DlRTz4hZ0=",
+mal:[
+"2 su bardağı kuru fasulye",
+    "1 adet büyük boy kuru soğan",
+    "2 yemek kaşığı sıvı yağ",
+    "2 yemek kaşığı domates salçası",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber",
+    "5 su bardağı su",
+    "150 gram kuşbaşı pastırma veya et (isteğe bağlı)"
+  ],
+  tar: [
+    "Kuru fasulyeyi bir gece önceden suya koyun ve şişmesini sağlayın.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Salçayı ekleyip birkaç dakika kavurun.",
+    "Fasulyeleri süzüp tencereye ekleyin, karıştırın.",
+    "Üzerine suyu ve isteğe bağlı et/pastırmayı ekleyin.",
+    "Tuz ve baharatları ekleyin.",
+    "Tencerenin kapağını kapatıp kısık ateşte fasulyeler yumuşayana kadar yaklaşık 45–60 dakika pişirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+
+
+{
+ad:"Nohut Yemeği",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/621692968/tr/foto%C4%9Fraf/chickpeas-in-tomato-sauce-in-bowl-closeup-horizontal.jpg?s=612x612&w=0&k=20&c=fjIOhvCmxplXKBnGnJltuxZT7pjpcNosNt-tBDrDdjM=",
+mal:[
+"2 su bardağı nohut",
+    "1 adet büyük boy kuru soğan",
+    "2 yemek kaşığı sıvı yağ",
+    "2 yemek kaşığı domates salçası",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber",
+    "5 su bardağı su",
+    "1 adet havuç (isteğe bağlı)",
+    "1 adet patates (isteğe bağlı)",
+    "1 adet yeşil biber (isteğe bağlı)"
+  ],
+  tar: [
+    "Nohutları bir gece önceden suya koyun ve yumuşamalarını sağlayın.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Salçayı ekleyip birkaç dakika kavurun.",
+    "Suyu süzülen nohutları tencereye ekleyin.",
+    "Tuz ve baharatları ekleyin.",
+    "İsteğe bağlı havuç, patates ve biberleri doğrayıp ekleyin.",
+    "Tencerenin kapağını kapatıp kısık ateşte nohutlar yumuşayana kadar yaklaşık 45–60 dakika pişirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Musakka",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/1487746807/tr/foto%C4%9Fraf/traditional-delicious-turkish-food-eggplant-moussaka.jpg?s=612x612&w=0&k=20&c=zASj9P51MTG89VjYqPWGDpjLvOqKB9llAe61zjThZTI=",
+mal:[
+"3 adet orta boy patlıcan",
+    "300 gram kıyma",
+    "1 adet büyük boy kuru soğan",
+    "2 diş sarımsak",
+    "2 adet domates",
+    "1 yemek kaşığı domates salçası",
+    "2 yemek kaşığı sıvı yağ",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı pul biber",
+    "1 çay kaşığı kekik",
+    "1 su bardağı süt",
+    "1 yemek kaşığı un",
+    "1 adet yumurta"
+  ],
+  tar: [
+    "Patlıcanları alacalı soyun ve uzunlamasına dilimleyin, tuzlu suda 15 dakika bekletin.",
+    "Zeytinyağında patlıcanları her iki tarafı hafifçe kızarana kadar kızartın ve yağını süzün.",
+    "Tavada kıyma ve doğranmış soğanı kavurun, sarımsak ve domatesleri ekleyin.",
+    "Salçayı ve baharatları ekleyip harcı pişirin.",
+    "Fırın kabına patlıcanları yerleştirin, üzerine kıymalı harcı yayın.",
+    "Bir kasede süt, un ve yumurtayı çırpın ve musakkanın üzerine dökün.",
+    "Önceden ısıtılmış 180°C fırında 20–25 dakika pişirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Pilav",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/1361129080/tr/foto%C4%9Fraf/traditional-delicious-turkish-food-turkish-style-rice-pilaf.jpg?s=612x612&w=0&k=20&c=2RMcS5cv3mcujuQksAv2PyzQap6M6ktsmGxBb3uPBHE=",
+mal:[
+"2 su bardağı pirinç",
+    "2,5 su bardağı su veya tavuk suyu",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "1 çay kaşığı tuz",
+    "1 adet küp şeker (isteğe bağlı)",
+    "1 yemek kaşığı tel şehriye (isteğe bağlı)"
+  ],
+  tar: [
+    "Pirinçleri yıkayıp süzün ve ılık suda 15–20 dakika bekletin.",
+    "Tencerede tereyağını eritin, isteğe bağlı olarak tel şehriyeyi ekleyip hafifçe kavurun.",
+    "Pirinçleri ekleyip 2–3 dakika kavurun.",
+    "Suyu ve tuzu ekleyin, kaynamaya bırakın.",
+    "Kaynadıktan sonra kısık ateşte tencerenin kapağını kapatıp suyunu çekene kadar pişirin (yaklaşık 15–20 dakika).",
+    "Ocağı kapatıp 5 dakika demlenmeye bırakın.",
+    "Karıştırıp sıcak servis edin."
+  ]
+},
+
+{
+ad:"Makarna",
+kat:"Ana Yemek",
+res:"https://media.istockphoto.com/id/857927726/tr/foto%C4%9Fraf/et-domates-sosu-ve-sebze-ile-makarna.jpg?s=612x612&w=0&k=20&c=NQhIxvbObq_MfuEULPMOxq_sDa1DlL7TY5vDXQzTtTk=",
+mal:[
+"250 gram makarna (istediğiniz türde)",
+    "2 litre su",
+    "1 yemek kaşığı tuz",
+    "2 yemek kaşığı zeytinyağı",
+    "1 su bardağı domates sosu veya hazır sos",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kekik",
+    "İsteğe bağlı rendelenmiş kaşar peyniri veya parmesan"
+  ],
+  tar: [
+    "Geniş bir tencerede suyu kaynatın, tuz ve zeytinyağını ekleyin.",
+    "Makarnayı kaynar suya ekleyin ve paket üzerindeki pişirme süresine göre haşlayın.",
+    "Haşlanan makarnayı süzüp bir kenara alın.",
+    "Tencerede domates sosunu ısıtın, karabiber ve kekik ekleyin.",
+    "Makarnayı sosun içine ekleyip iyice karıştırın.",
+    "Sıcak olarak servis edin, isteğe bağlı rendelenmiş peynir serpin."
+  ]
+},
+{
+ad:"Mercimek Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1439957258/tr/foto%C4%9Fraf/lentil-soup-strained-lentil-soup-on-a-dark-background-local-name-suzme-mercimek-corbasi.jpg?s=612x612&w=0&k=20&c=2Y_PAWrE97D1hgZSQtnqRFrELEQ0W1seqsI077EbCag=",
+mal:[
+ "1 su bardağı kırmızı mercimek",
+    "1 adet büyük boy kuru soğan",
+    "2 yemek kaşığı sıvı yağ",
+    "1 yemek kaşığı domates salçası",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber",
+    "1 çay kaşığı kimyon",
+    "4 su bardağı su",
+    "1 adet havuç (isteğe bağlı)",
+    "1 adet patates (isteğe bağlı)"
+  ],
+  tar: [
+    "Mercimekleri yıkayıp süzün.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Salçayı ekleyip birkaç dakika kavurun.",
+    "Mercimekleri tencereye ekleyin, karıştırın.",
+    "Su ve isteğe bağlı doğranmış havuç ile patatesleri ekleyin.",
+    "Tuz ve baharatları ekleyin.",
+    "Tencerenin kapağını kapatıp kısık ateşte mercimekler yumuşayana kadar yaklaşık 25–30 dakika pişirin.",
+    "Gerekirse üzerine sıcak su ekleyebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Ezogelin Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1070781890/tr/foto%C4%9Fraf/t%C3%BCrk-mutfa%C4%9F%C4%B1-bademli.jpg?s=612x612&w=0&k=20&c=af17uSHswCWAE73fXPDc0JYP3-f7KD0xn3ROgByPbpA=",
+mal:[
+ "1 su bardağı kırmızı mercimek",
+    "1/4 su bardağı bulgur",
+    "1 adet kuru soğan",
+    "1 adet havuç",
+    "1 adet domates",
+    "2 yemek kaşığı sıvı yağ",
+    "1 yemek kaşığı domates salçası",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber",
+    "1/2 çay kaşığı nane",
+    "6 su bardağı su veya tavuk suyu"
+  ],
+  tar: [
+    "Kırmızı mercimek ve bulguru yıkayıp süzün.",
+    "Tencereye sıvı yağı alın, doğranmış soğan ve havucu kavurun.",
+    "Domates ve salçayı ekleyip birkaç dakika pişirin.",
+    "Mercimek ve bulguru tencereye ekleyin, üzerine su veya tavuk suyunu ilave edin.",
+    "Tuz ve baharatları ekleyin.",
+    "Tencerenin kapağını kapatıp kısık ateşte mercimekler yumuşayana kadar yaklaşık 25–30 dakika pişirin.",
+    "Pişen çorbayı blender ile pürüzsüz hale getirebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Yayla Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/613346860/tr/foto%C4%9Fraf/homemade-turkish-yogurt-soup.jpg?s=612x612&w=0&k=20&c=fdHewSf67XwvxQm5fAT7MWZ9s1afGpEalYInjMqdc8Y=",
+mal:[
+"1 su bardağı pirinç",
+    "1 litre su veya tavuk suyu",
+    "1 su bardağı yoğurt",
+    "1 adet yumurta",
+    "2 yemek kaşığı un",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı nane",
+    "2 yemek kaşığı tereyağı"
+  ],
+  tar: [
+    "Pirinçleri yıkayıp süzün ve suyu kaynatın.",
+    "Kaynayan suya pirinçleri ekleyip yumuşayana kadar pişirin.",
+    "Yoğurt, yumurta ve unu bir kasede çırpın.",
+    "Pirinçlerin suyundan biraz alıp yoğurtlu karışıma ekleyerek ılıştırın.",
+    "Bu karışımı tencereye ekleyin ve karıştırarak birkaç dakika pişirin.",
+    "Tuz ve karabiberi ekleyin.",
+    "Tereyağını küçük bir tavada eritip nane ile kavurun ve çorbanın üzerine gezdirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Tarhana Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1880387860/tr/foto%C4%9Fraf/tarhana-soup.jpg?s=612x612&w=0&k=20&c=MX2RJFL_rLK6JHNBa4QtpFkZ9tbC2LHHqMFDqAaMinM=",
+mal:[
+"1 su bardağı tarhana",
+    "6 su bardağı su veya tavuk suyu",
+    "1 yemek kaşığı domates salçası",
+    "1 yemek kaşığı tereyağı",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı kırmızı toz biber",
+    "1 çay kaşığı nane"
+  ],
+  tar: [
+    "Tarhanayı bir kaseye alıp üzerine 1 su bardağı su ekleyip karıştırın ve yumuşamasını bekleyin.",
+    "Kalan suyu tencereye alın ve kaynatın.",
+    "Yumuşayan tarhanayı kaynayan suya azar azar ekleyerek topaklanmaması için sürekli karıştırın.",
+    "Salçayı ekleyip birkaç dakika pişirin.",
+    "Tuz ve baharatları ekleyin.",
+    "Tereyağını küçük bir tavada eritip kırmızı biber ve nane ile kavurun.",
+    "Hazırladığınız sosu çorbanın üzerine gezdirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Domates Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/2096360353/tr/foto%C4%9Fraf/tomato-soup-in-bowl-with-fresh-organic-tomatoes-on-table-healthy-homemade-traditional-soup.jpg?s=612x612&w=0&k=20&c=WlFlg5ecrguA1rUnRDNHpvgnlUGbRKJK-Gqa9qEWsHA=",
+mal:[
+"4 adet orta boy domates",
+    "1 adet kuru soğan",
+    "2 yemek kaşığı sıvı yağ",
+    "1 yemek kaşığı un",
+    "4 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kekik",
+    "İsteğe bağlı krem şanti veya krema"
+  ],
+  tar: [
+    "Domatesleri soyup küp küp doğrayın.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Doğranmış domatesleri tencereye ekleyin ve 5 dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve baharatları katın.",
+    "Tencerenin kapağını kapatıp kısık ateşte 15–20 dakika pişirin.",
+    "Pişen çorbayı blender ile pürüzsüz hale getirin.",
+    "İsteğe bağlı olarak krema ekleyip karıştırın ve sıcak servis edin."
+  ]
+},
+
+{
+ad:"Şehriye Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/92804153/tr/foto%C4%9Fraf/chicken-noodle-soup-in-cup-with-saucer-and-spoon-and-napkin.jpg?s=612x612&w=0&k=20&c=tkcVvNxf6VXe_gyPYPlUrfB3F8TqmeQGVEeh4sUNJdI=",
+mal:[
+"1 su bardağı tel şehriye",
+    "1 adet kuru soğan",
+    "1 yemek kaşığı tereyağı veya sıvı yağ",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber",
+    "1 adet havuç (isteğe bağlı)",
+    "1 adet patates (isteğe bağlı)",
+    "1 yemek kaşığı un (isteğe bağlı, koyulaştırmak için)"
+  ],
+  tar: [
+    "Tencereye tereyağını veya sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "İsteğe bağlı olarak doğranmış havuç ve patatesleri ekleyip birkaç dakika kavurun.",
+    "Un ekliyorsanız un ile birlikte kavurmaya devam edin.",
+    "Su veya tavuk suyunu ekleyin, tuz ve baharatları katın.",
+    "Karışım kaynamaya başlayınca tel şehriyeleri ekleyin.",
+    "Kısık ateşte şehriyeler yumuşayana kadar yaklaşık 10–15 dakika pişirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Tavuk Suyu Çorba",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1305633908/tr/foto%C4%9Fraf/%C3%B6zbek-desenli-bir-tabakta-eri%C5%9Fte-ve-havu%C3%A7lu-tavuk-g%C3%B6%C4%9Fs%C3%BC-suyu.jpg?s=612x612&w=0&k=20&c=Co-O5c2jZDDeoYsU7oRh48WDnVoJ2aTm8RV6WXiwDhE=",
+mal:[
+"1 adet bütün tavuk veya tavuk parçaları (yaklaşık 500-700 gram)",
+    "2 litre su",
+    "1 adet havuç",
+    "1 adet soğan",
+    "1 adet kereviz sapı (isteğe bağlı)",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1 yemek kaşığı un (isteğe bağlı, koyulaştırmak için)",
+    "1 yemek kaşığı tereyağı veya sıvı yağ"
+  ],
+  tar: [
+    "Tavuğu iyice yıkayıp tencereye alın, üzerine suyu ekleyin.",
+    "Havuç, soğan ve isteğe bağlı kereviz sapını ekleyin.",
+    "Tuz ve karabiberi ilave edin.",
+    "Tencerenin kapağını kapatıp tavuk yumuşayana kadar yaklaşık 45–50 dakika kaynatın.",
+    "Tavuğu sudan çıkarıp didikleyin ve etlerini bir kenara ayırın.",
+    "İsteğe bağlı olarak un ve tereyağını küçük bir tavada kavurup çorbaya ekleyerek kıvamını artırabilirsiniz.",
+    "Çorbayı tekrar kaynatın ve sıcak olarak servis edin, üzerine dilerseniz tavuk etlerini ekleyin."
+  ]
+},
+
+{
+ad:"Sebze Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1092632852/tr/foto%C4%9Fraf/sebze-%C3%A7orbas%C4%B1.jpg?s=612x612&w=0&k=20&c=-NXqSediP936hJp_60WYNReq6qINMSRUu6kkzPzZ24E=",
+mal:[
+"1 adet havuç",
+    "1 adet kabak",
+    "1 adet patates",
+    "1 adet soğan",
+    "1 adet kırmızı biber",
+    "1 adet yeşil biber",
+    "2 yemek kaşığı sıvı yağ",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1/2 çay kaşığı kekik",
+    "1/2 su bardağı doğranmış kereviz sapı (isteğe bağlı)"
+  ],
+  tar: [
+    "Sebzeleri küçük küpler halinde doğrayın.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Havuç, patates ve kabakları ekleyip birkaç dakika soteleyin.",
+    "Biberleri ve isteğe bağlı kereviz sapını ekleyin.",
+    "Su veya tavuk suyunu ekleyin, tuz ve baharatları ilave edin.",
+    "Tencerenin kapağını kapatıp sebzeler yumuşayana kadar yaklaşık 20–25 dakika pişirin.",
+    "Pişen çorbayı blender ile pürüzsüz hale getirebilirsiniz veya parçalı şekilde servis edebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Mantar Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1477260810/tr/foto%C4%9Fraf/creamy-wild-mushroom-soup.jpg?s=612x612&w=0&k=20&c=GPalo4MNiPQaljovDb5bO0lkchA2-mpCrUgGSc62_3w=",
+mal:[
+"300 gram mantar",
+    "1 adet soğan",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "2 yemek kaşığı un",
+    "6 su bardağı su veya tavuk suyu",
+    "1 su bardağı süt",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1 çay kaşığı kekik (isteğe bağlı)"
+  ],
+  tar: [
+    "Mantarları temizleyip dilimleyin, soğanı ince doğrayın.",
+    "Tencereye tereyağı veya sıvı yağı alın, soğanları pembeleşene kadar kavurun.",
+    "Mantarları ekleyip suyunu salıp çekene kadar kavurun.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, karıştırarak kaynamaya bırakın.",
+    "Sütü ekleyip karıştırın ve tuz ile baharatları ilave edin.",
+    "Kısık ateşte 10–15 dakika pişirin.",
+    "İsteğe bağlı olarak blender ile pürüzsüz hale getirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Balık Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1014852632/tr/foto%C4%9Fraf/bal%C4%B1k-%C3%A7orbas%C4%B1.jpg?s=612x612&w=0&k=20&c=x1aFBZaBipGGf6rvGuDxM8YY4LZr4seluDscAmyUsf0=",
+mal:[
+"300 gram beyaz etli balık (mezgit, levrek veya çupra)",
+    "1 adet soğan",
+    "1 adet havuç",
+    "1 adet patates",
+    "2 yemek kaşığı sıvı yağ veya tereyağı",
+    "6 su bardağı su veya balık suyu",
+    "1 yemek kaşığı un",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı limon suyu",
+    "1/2 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1/2 çay kaşığı dereotu (servis için)"
+  ],
+  tar: [
+    "Balığı temizleyip küçük parçalara ayırın, kemiklerini çıkarın.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Havuç ve patatesleri ekleyip birkaç dakika soteleyin.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Su veya balık suyunu tencereye ekleyin, karıştırarak kaynamaya bırakın.",
+    "Balık parçalarını ekleyin, tuz ve karabiberi ilave edin.",
+    "Kısık ateşte 10–15 dakika pişirin.",
+    "Limon suyunu ekleyin ve karıştırın.",
+    "Servis yaparken üzerine ince doğranmış dereotu serpin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+
+,
+{
+ad:"Kremalı Brokoli Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/926039656/tr/foto%C4%9Fraf/sebze-%C3%A7orbas%C4%B1-ve-ka%C5%9F%C4%B1k.jpg?s=612x612&w=0&k=20&c=BU4Uh50Tey5abKESWQ1zmkGHXYHu-b8gJj1GZF01io4=",
+mal:[
+ "1 adet brokoli (orta boy, çiçeklerine ayrılmış)",
+    "1 adet soğan",
+    "2 diş sarımsak",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "2 yemek kaşığı un",
+    "4 su bardağı su veya tavuk suyu",
+    "1 su bardağı süt veya krema",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı muskat rendesi (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencerede tereyağı veya sıvı yağı ısıtın, doğranmış soğan ve sarımsağı pembeleşene kadar kavurun.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Brokolileri ekleyin ve karıştırın.",
+    "Su veya tavuk suyunu ekleyin, tuz ve karabiberi katın, kaynamaya bırakın.",
+    "Brokoliler yumuşayıncaya kadar kısık ateşte yaklaşık 10–15 dakika pişirin.",
+    "Çorbayı blender ile pürüzsüz hale getirin.",
+    "Süt veya kremayı ekleyip karıştırın ve 2-3 dakika daha pişirin.",
+    "İsteğe bağlı olarak muskat rendesi ile tatlandırın.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Kelle Paça Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1157106601/tr/foto%C4%9Fraf/bu-%C3%A7orba-sadece-lezzetli-g%C3%B6r%C3%BCnm%C3%BCyor-mu.jpg?s=612x612&w=0&k=20&c=8IQLsX2TOUdGT9h2krVhRKGytX563R6fwKeZ_bPqlAM=",
+mal:[
+"1 adet kelle (temizlenmiş ve haşlanmış)",
+    "1 adet paça (temizlenmiş ve haşlanmış)",
+    "2 litre su",
+    "1 adet soğan",
+    "3 diş sarımsak",
+    "1 tatlı kaşığı sirke (isteğe bağlı)",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 tatlı kaşığı kırmızı toz biber",
+    "1/2 çay kaşığı nane",
+    "2 yemek kaşığı sirke (servis için, isteğe bağlı)"
+  ],
+  tar: [
+    "Kelle ve paçayı büyük bir tencerede temizleyip haşlayın (yaklaşık 2-3 saat).",
+    "Haşlanan kelle ve paçayı didikleyin, kemiklerini ayırın.",
+    "Tencerede tereyağı veya sıvı yağ ile doğranmış soğan ve sarımsağı kavurun.",
+    "Haşlama suyunu ekleyin ve didiklenmiş kelle-paçayı tencereye ilave edin.",
+    "Tuz ve baharatları ekleyin, kısık ateşte 10–15 dakika kaynatın.",
+    "Servis sırasında isteğe bağlı olarak sirke ve nane ekleyebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"İşkembe Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/597216542/tr/foto%C4%9Fraf/turkish-traditional-tripe-soup-iskembe-corbasi.jpg?s=612x612&w=0&k=20&c=4x7wPkIzFMSwT4Jnx3gur6QeRdNfOCI-h4PUQkgFgdA=",
+mal:[
+"500 gram işkembe (temizlenmiş ve haşlanmış)",
+    "1 adet soğan",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "2 diş sarımsak",
+    "1 litre su veya tavuk suyu",
+    "1 su bardağı süt (isteğe bağlı, kıvam için)",
+    "1 yemek kaşığı un",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 tatlı kaşığı sirke (servis için, isteğe bağlı)",
+    "1 tatlı kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1 tatlı kaşığı sarımsaklı yoğurt veya sarımsaklı sos (isteğe bağlı)"
+  ],
+  tar: [
+    "İşkembeyi iyice temizleyip haşlayın ve küçük parçalar halinde doğrayın.",
+    "Tencerede tereyağı veya sıvı yağı ısıtın, doğranmış soğan ve sarımsağı kavurun.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Haşlanmış işkembeyi ve suyu ekleyin, tuz ve baharatları ilave edin.",
+    "Kısık ateşte 10–15 dakika kaynatın.",
+    "İsteğe bağlı olarak süt veya krema ekleyip karıştırın ve birkaç dakika daha pişirin.",
+    "Servis yaparken sirke ve isteğe bağlı sarımsaklı yoğurt ile servis edin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Tavuklu Sebze Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/166594325/tr/foto%C4%9Fraf/vegetable-soup.jpg?s=612x612&w=0&k=20&c=jUbzE9XIKf43AVuCvMViMeHX2W8anEj9nrBMvmPcDSY=",
+mal:[
+"200 gram tavuk göğsü (kuşbaşı doğranmış)",
+    "1 adet havuç",
+    "1 adet kabak",
+    "1 adet patates",
+    "1 adet soğan",
+    "1 adet kırmızı biber",
+    "1 adet yeşil biber",
+    "2 yemek kaşığı sıvı yağ veya tereyağı",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı kekik (isteğe bağlı)",
+    "1/2 çay kaşığı nane (isteğe bağlı)"
+  ],
+  tar: [
+    "Sebzeleri küçük küpler halinde doğrayın.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Tavukları ekleyip rengi dönene kadar soteleyin.",
+    "Havuç, patates ve kabakları ekleyip birkaç dakika kavurun.",
+    "Biberleri ekleyin, tuz ve baharatları katın.",
+    "Su veya tavuk suyunu ekleyin ve sebzeler ile tavuk yumuşayana kadar yaklaşık 20–25 dakika pişirin.",
+    "İsteğe bağlı olarak blender ile pürüzsüz hale getirebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Arpa Şehriye Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1934321346/tr/foto%C4%9Fraf/homemade-chicken-orzo-soup-in-a-white-plate-fresh-bread.jpg?s=612x612&w=0&k=20&c=N5_NQQb_Fd4QJzE2HNlsO7iJSacoNNKDAWTB0uCHjH0=",
+mal:[
+"1 su bardağı arpa şehriye",
+    "1 adet soğan",
+    "1 adet havuç (isteğe bağlı)",
+    "1 adet patates (isteğe bağlı)",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1/2 çay kaşığı nane (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencereye tereyağı veya sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "İsteğe bağlı olarak doğranmış havuç ve patatesleri ekleyip birkaç dakika soteleyin.",
+    "Arpa şehriyeleri ekleyip birkaç dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve baharatları ilave edin.",
+    "Tencerenin kapağını kapatıp kısık ateşte şehriyeler ve sebzeler yumuşayana kadar yaklaşık 15–20 dakika pişirin.",
+    "İsteğe bağlı olarak blender ile pürüzsüz hale getirebilirsiniz veya parçalı servis edebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Un Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1166708112/tr/foto%C4%9Fraf/ah%C5%9Fap-arka-planda-geleneksel-yayla-%C3%A7orbas%C4%B1.jpg?s=612x612&w=0&k=20&c=lsyLXh5HFFwjxLVvCJa8Kqa5tstj_TBMztrgVA7vm6Y=",
+mal:[
+ "3 yemek kaşığı un",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 adet yumurta (isteğe bağlı, terbiye için)",
+    "1/2 su bardağı süt (isteğe bağlı, terbiye için)",
+    "1 çay kaşığı nane (isteğe bağlı, servis için)"
+  ],
+  tar: [
+    "Tencereye tereyağı veya sıvı yağı alın ve unu kavurun, unun kokusu çıkana kadar karıştırın.",
+    "Su veya tavuk suyunu azar azar ekleyerek topaklanmamasını sağlayın.",
+    "Tuz ve karabiberi ekleyin, karıştırarak kaynamaya bırakın.",
+    "İsteğe bağlı olarak başka bir kasede yumurta ve sütü çırpıp çorbaya ekleyin ve karıştırın.",
+    "Kısık ateşte 5–10 dakika daha pişirin.",
+    "Servis ederken isteğe bağlı nane ile süsleyin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Yüksük Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/2158880260/tr/foto%C4%9Fraf/christmas-table-for-dinner-celebration.jpg?s=612x612&w=0&k=20&c=zpcgUfuJHFoETdFVfZUn-jp3xyrur-wXxBeyrzpTmVo=",
+mal:[
+"1 su bardağı yüksük makarna (veya küçük makarna türü)",
+    "1 adet soğan",
+    "1 adet havuç",
+    "1 adet patates",
+    "2 yemek kaşığı sıvı yağ veya tereyağı",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1/2 çay kaşığı nane (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencereye sıvı yağı veya tereyağını alın ve doğranmış soğanı kavurun.",
+    "Havuç ve patatesleri küçük küpler halinde doğrayıp ekleyin ve birkaç dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve baharatları katın.",
+    "Tencere kaynamaya başlayınca yüksük makarnayı ekleyin.",
+    "Kısık ateşte makarna ve sebzeler yumuşayana kadar yaklaşık 10–15 dakika pişirin.",
+    "İsteğe bağlı olarak blender ile pürüzsüz hale getirebilirsiniz veya parçalı servis edebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Toyga Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1020632824/tr/foto%C4%9Fraf/limon-ile-t%C3%BCrk-g%C4%B1da-%C4%B1spanak-%C3%A7orbas%C4%B1-krema-ile-servis.jpg?s=612x612&w=0&k=20&c=KL1yoH03bAkyH0HgGRUqVsbI7sOJyS2dyLMgjsfw-N0=",
+mal:[
+"1 su bardağı yoğurt",
+    "1/4 su bardağı buğday (haşlanmış veya önceden ıslatılmış)",
+    "1 yumurta",
+    "1 yemek kaşığı un",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı nane",
+    "2 yemek kaşığı tereyağı"
+  ],
+  tar: [
+    "Haşlanmış buğdayları tencereye alın ve üzerine suyu ekleyin, kaynamaya bırakın.",
+    "Başka bir kasede yoğurt, yumurta ve unu çırpın.",
+    "Kaynayan suyun bir kısmını yoğurtlu karışıma ekleyerek ılıştırın.",
+    "Bu karışımı tencereye yavaşça ekleyin ve sürekli karıştırın.",
+    "Tuz ve karabiberi ekleyin, kısık ateşte 5–10 dakika kaynatın.",
+    "Tereyağını küçük bir tavada eritip nane ile kavurun ve çorbanın üzerine gezdirin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Yoğurtlu Havuç Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/489630882/tr/foto%C4%9Fraf/carrot-soup.jpg?s=612x612&w=0&k=20&c=qFGC0DJPBdsJ0A2-R6g2y2D2gJzHQ4JghrowZyXGlFQ=",
+mal:[
+"3 adet havuç",
+    "1 adet soğan",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "4 su bardağı su veya tavuk suyu",
+    "1 su bardağı yoğurt",
+    "1 yemek kaşığı un",
+    "1 adet yumurta",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı nane (isteğe bağlı)"
+  ],
+  tar: [
+    "Havuçları soyup küçük küpler halinde doğrayın, soğanı ince doğrayın.",
+    "Tencereye tereyağı veya sıvı yağı alın ve soğanları pembeleşene kadar kavurun.",
+    "Havuçları ekleyip birkaç dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve karabiberi katın ve havuçlar yumuşayana kadar pişirin.",
+    "Başka bir kasede yoğurt, yumurta ve unu çırpın.",
+    "Çorbadan birkaç kaşık sıcak suyu yoğurtlu karışıma ekleyip ılıştırın.",
+    "Bu karışımı tencereye yavaşça ekleyin ve sürekli karıştırın.",
+    "Kısık ateşte 5 dakika daha pişirin.",
+    "Servis ederken isteğe bağlı nane ile süsleyin ve sıcak servis edin."
+  ]
+},
+
+{
+ad:"Soğan Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/171101792/tr/foto%C4%9Fraf/french-onion-soup.jpg?s=612x612&w=0&k=20&c=Hn466mAhyBX9RBy6oRj24-8xnnd9idijG8T3hkl4S0w=",
+mal:[
+"4 adet soğan",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "1 yemek kaşığı un",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 çay kaşığı kekik (isteğe bağlı)",
+    "1 çay kaşığı nane (isteğe bağlı)",
+    "1 dilim ekmek (isteğe bağlı, servis için)",
+    "1 yemek kaşığı rendelenmiş kaşar peyniri (isteğe bağlı, servis için)"
+  ],
+  tar: [
+    "Soğanları ince ince doğrayın.",
+    "Tencereye tereyağı veya sıvı yağı alın ve soğanları kavurun, soğanlar iyice yumuşayıp karamelize olana kadar orta ateşte pişirin.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve karabiberi ilave edin.",
+    "Kısık ateşte 10–15 dakika kaynatın.",
+    "İsteğe bağlı olarak kekik ve nane ekleyebilirsiniz.",
+    "Servis ederken çorbanın üzerine kızarmış ekmek dilimleri ve rendelenmiş kaşar peyniri serpebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Patates Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/487450588/tr/foto%C4%9Fraf/homemade-potato-soup-with-parsley.jpg?s=612x612&w=0&k=20&c=Om1O-2xfnzcjr8NjnIVLYlDbojbIImuTECytowfYDQg=",
+mal:[
+"3 adet orta boy patates",
+    "1 adet soğan",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "4 su bardağı su veya tavuk suyu",
+    "1 su bardağı süt veya krema",
+    "1 yemek kaşığı un",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı muskat rendesi (isteğe bağlı)",
+    "2 yemek kaşığı rendelenmiş kaşar peyniri (isteğe bağlı, servis için)"
+  ],
+  tar: [
+    "Patatesleri soyup küçük küpler halinde doğrayın, soğanı ince doğrayın.",
+    "Tencereye tereyağı veya sıvı yağı alın ve soğanları pembeleşene kadar kavurun.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Patatesleri tencereye ekleyin ve birkaç dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve karabiberi ilave edin.",
+    "Patatesler yumuşayana kadar yaklaşık 15–20 dakika pişirin.",
+    "Çorbayı blender ile pürüzsüz hale getirin.",
+    "Süt veya kremayı ekleyip birkaç dakika daha pişirin.",
+    "İsteğe bağlı muskat rendesi ve kaşar peyniri ile servis edin.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Kabak Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1198039007/tr/foto%C4%9Fraf/sonbahar-kabak-%C3%A7orbas%C4%B1-ve-ah%C5%9Fap-malzemeler.jpg?s=612x612&w=0&k=20&c=2wwuddEExXULNGCS5F7bkjFtUqecEiyu4oxHqKCxcW0=",
+mal:[
+"2 adet kabak",
+    "1 adet soğan",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "4 su bardağı su veya tavuk suyu",
+    "1 su bardağı süt veya krema",
+    "1 yemek kaşığı un",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı nane (isteğe bağlı)",
+    "1/2 çay kaşığı muskat rendesi (isteğe bağlı)"
+  ],
+  tar: [
+    "Kabakları soyup küçük küpler halinde doğrayın, soğanı ince doğrayın.",
+    "Tencereye tereyağı veya sıvı yağı alın ve soğanları pembeleşene kadar kavurun.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Kabakları tencereye ekleyin ve birkaç dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve karabiberi ilave edin.",
+    "Kabaklar yumuşayana kadar yaklaşık 15 dakika pişirin.",
+    "Çorbayı blender ile pürüzsüz hale getirin.",
+    "Süt veya kremayı ekleyip birkaç dakika daha pişirin.",
+    "İsteğe bağlı olarak nane ve muskat rendesi ile tatlandırın.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Mercimekli Erişte Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/2168629361/tr/foto%C4%9Fraf/traditional-turkish-thin-bar-shaped-dough-soup-homemade-noodle-soup-bacakli-corba.jpg?s=612x612&w=0&k=20&c=D9jbZiVUDtG6QcMZqNMRZToOgQ6MG8rG0LpzM3gzucQ=",
+mal:[
+"1/2 su bardağı kırmızı mercimek",
+    "1 avuç erişte",
+    "1 adet soğan",
+    "1 adet havuç (isteğe bağlı)",
+    "2 yemek kaşığı sıvı yağ veya tereyağı",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1/2 çay kaşığı nane (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencereye sıvı yağı veya tereyağını alın ve doğranmış soğanı kavurun.",
+    "İsteğe bağlı havucu küçük küpler halinde doğrayıp ekleyin ve birkaç dakika soteleyin.",
+    "Kırmızı mercimekleri ekleyin ve birkaç dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve baharatları katın.",
+    "Tencere kaynamaya başlayınca erişteleri ekleyin.",
+    "Kısık ateşte mercimekler ve erişteler yumuşayana kadar yaklaşık 15–20 dakika pişirin.",
+    "İsteğe bağlı olarak blender ile pürüzsüz hale getirebilirsiniz veya parçalı servis edebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Kremalı Tavuk Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1226768011/tr/foto%C4%9Fraf/kremal%C4%B1-tay-tavuk-ve-pirin%C3%A7-%C3%A7orbas%C4%B1-b%C3%B6re%C4%9Fi-ile.jpg?s=612x612&w=0&k=20&c=sFir8xxDIl_anhdRiO3kQnK0Ji6IfEOLg40wfjDTAKA=",
+mal:[
+"200 gram tavuk göğsü (kuşbaşı doğranmış)",
+    "1 adet soğan",
+    "1 adet havuç",
+    "1 adet patates",
+    "2 yemek kaşığı tereyağı veya sıvı yağ",
+    "4 su bardağı su veya tavuk suyu",
+    "1 su bardağı süt veya krema",
+    "1 yemek kaşığı un",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı muskat rendesi (isteğe bağlı)",
+    "1/2 çay kaşığı kekik (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencereye tereyağı veya sıvı yağı alın ve doğranmış soğanı kavurun.",
+    "Tavuk parçalarını ekleyip rengi dönene kadar soteleyin.",
+    "Havuç ve patatesleri küçük küpler halinde doğrayıp tencereye ekleyin ve birkaç dakika kavurun.",
+    "Unu ekleyip 1-2 dakika kavurun.",
+    "Su veya tavuk suyunu ekleyin, tuz ve karabiberi ilave edin.",
+    "Sebzeler ve tavuk yumuşayana kadar yaklaşık 15–20 dakika pişirin.",
+    "Çorbayı blender ile pürüzsüz hale getirin.",
+    "Süt veya kremayı ekleyip birkaç dakika daha kısık ateşte pişirin.",
+    "İsteğe bağlı olarak muskat ve kekik ile tatlandırın.",
+    "Sıcak olarak servis edin."
+  ]
+},
+
+{
+ad:"Sebzeli Mercimek Çorbası",
+kat:"Çorba",
+res:"https://media.istockphoto.com/id/1979470278/tr/foto%C4%9Fraf/fresh-vegetable-soup-with-lentil-on-wooden-table.jpg?s=612x612&w=0&k=20&c=5Th36KQm4kWssy8B5GSPkKxgcl6rfnRT_Y1BZYsBYIw=",
+mal:[
+"1 su bardağı kırmızı mercimek",
+    "1 adet havuç",
+    "1 adet patates",
+    "1 adet soğan",
+    "1 adet kırmızı biber",
+    "1 adet yeşil biber",
+    "2 yemek kaşığı sıvı yağ veya tereyağı",
+    "6 su bardağı su veya tavuk suyu",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1/2 çay kaşığı kırmızı toz biber (isteğe bağlı)",
+    "1/2 çay kaşığı nane (isteğe bağlı)"
+  ],
+  tar: [
+    "Sebzeleri küçük küpler halinde doğrayın.",
+    "Tencereye sıvı yağı alın ve doğranmış soğanı pembeleşene kadar kavurun.",
+    "Havuç, patates ve biberleri ekleyip birkaç dakika kavurun.",
+    "Kırmızı mercimekleri ekleyin ve karıştırın.",
+    "Su veya tavuk suyunu ekleyin, tuz ve baharatları ilave edin.",
+    "Tencerenin kapağını kapatıp kısık ateşte mercimekler ve sebzeler yumuşayana kadar yaklaşık 20–25 dakika pişirin.",
+    "İsteğe bağlı olarak blender ile pürüzsüz hale getirebilirsiniz veya parçalı servis edebilirsiniz.",
+    "Sıcak olarak servis edin."
+  ]
+},
+{
+ad:"Baklava",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1218839959/tr/foto%C4%9Fraf/t%C3%BCrk-usul%C3%BC-antep-f%C4%B1st%C4%B1%C4%9F%C4%B1-ve-antep-f%C4%B1st%C4%B1%C4%9F%C4%B1-baklavas%C4%B1.jpg?s=612x612&w=0&k=20&c=qZz3m0l4QuVqXwf0LEpDqxsuFpOgKPEBWHk9GESuKEw=",
+mal:[
+"500 gram baklavalık yufka",
+    "250 gram tereyağı (eritilmiş)",
+    "2 su bardağı dövülmüş ceviz veya fıstık",
+    "2 su bardağı toz şeker",
+    "2 su bardağı su",
+    "1 dilim limon suyu"
+  ],
+  tar: [
+    "Fırını 180°C’ye ısıtın.",
+    "Baklavalık yufkaları tepsiye serin, her katın arasına eritilmiş tereyağı sürün.",
+    "Yufkaların yarısını tepsiye serdikten sonra ceviz veya fıstık serpin.",
+    "Kalan yufkaları da aynı şekilde aralarına tereyağı sürerek üst üste dizin.",
+    "Baklavayı dilimleyin.",
+    "Önceden ısıtılmış fırında yaklaşık 40–45 dakika altın rengi olana kadar pişirin.",
+    "Bu arada şerbeti hazırlayın: Şeker ve suyu kaynatın, limon suyunu ekleyin ve 10 dakika kaynatın.",
+    "Fırından çıkan sıcak baklavanın üzerine soğuk şerbeti dökün.",
+    "Şerbeti çekmesi için baklavayı bir süre dinlendirin ve ardından servis edin."
+  ]
+},
+
+{
+ad:"Sütlaç",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/119394438/tr/foto%C4%9Fraf/rice-pudding.jpg?s=612x612&w=0&k=20&c=k8Wf9UEkYh3I2qHPSIKz8L6cPS1LeYuriJxssax10a0=",
+mal:[
+"1 litre süt",
+    "1 su bardağı pirinç",
+    "1 su bardağı su",
+    "1 su bardağı toz şeker",
+    "1 paket vanilin (isteğe bağlı)",
+    "1 çay kaşığı tarçın (servis için, isteğe bağlı)"
+  ],
+  tar: [
+    "Pirinci yıkayıp bir tencerede 1 su bardağı su ile yumuşayana kadar haşlayın.",
+    "Sütü ayrı bir tencerede ısıtın.",
+    "Haşlanmış pirinçleri süte ekleyin ve kısık ateşte sürekli karıştırarak pişirin.",
+    "Şekeri ekleyin ve sütlacın kıvam almasını sağlayın.",
+    "Vanilini ekleyin ve birkaç dakika daha pişirin.",
+    "Ocaktan aldıktan sonra kaselere paylaştırın.",
+    "İsteğe bağlı olarak üzerini tarçın ile süsleyin.",
+    "Soğuduktan sonra buzdolabında dinlendirip servis edin."
+  ]
+},
+
+{
+ad:"Kazandibi",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/2224591989/tr/foto%C4%9Fraf/traditional-delicious-turkish-dessert-kazandibi.jpg?s=612x612&w=0&k=20&c=sHcbsRIV7SvDqXuZ0YhGAaV9xA8xOMzKiFhnI1vSZwg=",
+mal:[
+"1 litre süt",
+    "1 su bardağı toz şeker",
+    "1/2 su bardağı pirinç unu veya nişasta",
+    "1 paket vanilin (isteğe bağlı)",
+    "1 yemek kaşığı tereyağı (tepsiyi yağlamak için)"
+  ],
+  tar: [
+    "Tencereye süt, şeker ve pirinç ununu alıp sürekli karıştırarak pişirin.",
+    "Kıvam almaya başlayınca vanilini ekleyin ve karıştırmaya devam edin.",
+    "Dikdörtgen veya kare bir tepsiyi tereyağı ile yağlayın.",
+    "Pişen sütlü karışımı tepsiye dökün.",
+    "Orta ateşte altı kızarana kadar pişirin (dikkatlice kontrol edin, yakmamak için sürekli gözlemleyin).",
+    "Tepsiyi ocaktan alın ve soğumaya bırakın.",
+    "Soğuduktan sonra kare veya dikdörtgen dilimler halinde kesin.",
+    "Servis ederken istersen üzerine tarçın veya hindistan cevizi serpebilirsiniz."
+  ]
+
+},
+
+{
+ad:"Revani",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1478645831/tr/foto%C4%9Fraf/revani-dessert-on-wood-background-traditional-ramadan-dessert-revani-dessert-with.jpg?s=612x612&w=0&k=20&c=AZcIsB155ioY9k4VL_M2xkj7OjrAcB7BOn4JVbAKtlg=",
+mal:[
+"3 adet yumurta",
+    "1 su bardağı toz şeker",
+    "1 su bardağı yoğurt",
+    "1 su bardağı irmik",
+    "1/2 su bardağı un",
+    "1/2 su bardağı sıvı yağ",
+    "1 paket kabartma tozu",
+    "1 paket vanilin (isteğe bağlı)",
+    "Şerbet için:",
+    "2 su bardağı toz şeker",
+    "2 su bardağı su",
+    "1 dilim limon suyu"
+  ],
+  tar: [
+    "Fırını 180°C’ye ısıtın.",
+    "Yumurta ve şekeri köpük köpük olana kadar çırpın.",
+    "Yoğurt ve sıvı yağı ekleyip karıştırın.",
+    "İrmik, un, kabartma tozu ve vanilini ekleyip homojen bir karışım elde edin.",
+    "Karışımı yağlanmış fırın tepsisine dökün.",
+    "Önceden ısıtılmış fırında yaklaşık 30–35 dakika pişirin.",
+    "Bu arada şerbeti hazırlayın: Şeker ve suyu kaynatın, limon suyunu ekleyin ve 10 dakika kaynatın.",
+    "Fırından çıkan sıcak revaninin üzerine soğuk şerbeti dökün.",
+    "Şerbeti çekmesi için revaniyi bir süre dinlendirin ve ardından servis edin."
+  ]
+},
+
+{
+ad:"Künefe",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1404207933/tr/foto%C4%9Fraf/kunefe.jpg?s=612x612&w=0&k=20&c=PTbIQ9hSnuCPcxzos5mya7FBhDDPHSC02anBTuYQtZ4=",
+mal:[
+"250 gram tel kadayıf",
+    "150 gram tuzsuz künefe peyniri veya dil peyniri",
+    "100 gram tereyağı (eritilmiş)",
+    "2 su bardağı toz şeker",
+    "1 su bardağı su",
+    "1 dilim limon suyu",
+    "Servis için: antep fıstığı (isteğe bağlı)"
+  ],
+  tar: [
+    "Kadayıfı tel tel ayırın ve eritilmiş tereyağı ile iyice karıştırın.",
+    "Tencere veya özel künefe tavasının tabanına kadayıfın yarısını yayın.",
+    "Üzerine künefe peyniri serin ve kalan kadayıfı peynirin üstüne kapatın.",
+    "Orta ateşte altı kızarana kadar pişirin, ardından spatula yardımıyla dikkatlice çevirip diğer tarafını da kızartın.",
+    "Şerbeti hazırlayın: Şeker ve suyu kaynatın, limon suyunu ekleyin ve birkaç dakika kaynatmaya devam edin.",
+    "Sıcak künefenin üzerine soğuk şerbeti dökün.",
+    "İsteğe bağlı olarak antep fıstığı ile süsleyin ve sıcak servis edin."
+  ]
+},
+
+{
+ad:"Aşure",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1568745462/tr/foto%C4%9Fraf/traditional-delicious-turkish-dessert-ashura.jpg?s=612x612&w=0&k=20&c=RHRUjGUyrFAa5Wok5GSmL8tciWIJ01y5O95WOds-GJU=",
+mal:[
+ "1 su bardağı buğday",
+    "1/2 su bardağı nohut (haşlanmış)",
+    "1/2 su bardağı kuru fasulye (haşlanmış)",
+    "1/2 su bardağı kuru üzüm",
+    "1/2 su bardağı kuru kayısı (doğranmış)",
+    "1/2 su bardağı kuru incir (doğranmış)",
+    "1/2 su bardağı fındık veya ceviz",
+    "1/2 su bardağı toz şeker",
+    "6 su bardağı su",
+    "1/2 tatlı kaşığı tarçın (isteğe bağlı)",
+    "1/4 çay kaşığı karanfil tozu (isteğe bağlı)",
+    "Servis için: nar taneleri, tarçın, fındık veya ceviz"
+  ],
+  tar: [
+    "Buğdayı bir gece önceden suda bekletin ve ardından yumuşayana kadar haşlayın.",
+    "Haşlanmış buğdayı tencereye alın, üzerine suyu ekleyin ve kaynamaya bırakın.",
+    "Nohut, kuru fasulye, kuru üzüm, kayısı ve inciri ekleyin.",
+    "Şekeri ilave edin ve kısık ateşte yaklaşık 20–30 dakika kaynatın, ara sıra karıştırın.",
+    "Karanfil tozu ve tarçını ekleyin, karıştırın.",
+    "Aşure koyulaşmaya başlayınca fındık veya cevizi ekleyin ve birkaç dakika daha pişirin.",
+    "Aşureyi kaselere paylaştırın ve üzerini nar taneleri, tarçın veya fındık ile süsleyin.",
+    "Soğuduktan sonra servis edin."
+  ]
+},
+
+{
+ad:"Lokma",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1429313659/tr/foto%C4%9Fraf/traditional-turkish-lokma-sweet-turkish-name-lokma.jpg?s=612x612&w=0&k=20&c=3ioWgbIWdCGvpI_Dm-2J1XhZRCls1FnzasZRkopKAaA=",
+mal:[
+"2 su bardağı un",
+    "1 su bardağı su",
+    "1 paket instant maya (10 gr)",
+    "1 yemek kaşığı toz şeker",
+    "1 çay kaşığı tuz",
+    "Sıvı yağ (kızartmak için)",
+    "Şerbet için:",
+    "2 su bardağı toz şeker",
+    "2 su bardağı su",
+    "1 dilim limon"
+  ],
+  tar: [
+    "Mayanın aktifleştirilmesi için ılık suyun içine toz şekeri ve mayayı ekleyip 10 dakika bekletin.",
+    "Un ve tuzu derin bir kaba alın, mayalı suyu ekleyip pürüzsüz bir hamur elde edene kadar karıştırın.",
+    "Hamuru yaklaşık 30–40 dakika mayalanmaya bırakın.",
+    "Şerbeti hazırlayın: Şeker ve suyu kaynatın, limon dilimini ekleyin ve birkaç dakika kaynatın, soğumaya bırakın.",
+    "Geniş bir tencerede sıvı yağı kızdırın.",
+    "Mayalanmış hamurdan kaşık veya parmak yardımıyla küçük parçalar alıp kızgın yağda altın rengi olana kadar kızartın.",
+    "Kızaran lokmaları kağıt havlu üzerine alın ve fazla yağını süzdürün.",
+    "Sıcak lokmaları soğumuş şerbete atın ve şerbeti çekmesini sağlayın.",
+    "Şerbeti çektikten sonra servis edin."
+  ]
+},
+
+{
+ad:"Tulumba",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1359370773/tr/foto%C4%9Fraf/traditional-turkish-desserts-tulumba.jpg?s=612x612&w=0&k=20&c=OgTDClv2GfrZEUl332Oj7rFoe2YwadCPbciC0t6_bZk=",
+mal:[
+ "2 su bardağı su",
+    "1 su bardağı sıvı yağ",
+    "1 yemek kaşığı toz şeker",
+    "1/2 çay kaşığı tuz",
+    "1 su bardağı un",
+    "3 adet yumurta",
+    "Sıvı yağ (kızartmak için)",
+    "Şerbet için:",
+    "2 su bardağı toz şeker",
+    "2 su bardağı su",
+    "1 dilim limon"
+  ],
+  tar: [
+    "Şerbeti hazırlayın: Şeker ve suyu kaynatın, limon suyunu ekleyin ve soğumaya bırakın.",
+    "Tencereye su, sıvı yağ, toz şeker ve tuzu alın, kaynamaya bırakın.",
+    "Kaynayınca unu ekleyip tahta kaşıkla sürekli karıştırarak hamuru toparlayın.",
+    "Hamuru ocaktan alın ve biraz ılıdıktan sonra yumurtaları teker teker ekleyip karıştırın.",
+    "Hamuru sıkma torbasına alın ve kızgın yağda dilediğiniz boyutlarda sıkıp kızartın.",
+    "Kızaran tulumbaları hemen soğuk şerbete atın ve şerbeti çekmesini sağlayın.",
+    "Şerbeti çektikten sonra servis edin."
+  ]
+},
+
+{
+ad:"Kemalpaşa",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/2061316073/tr/foto%C4%9Fraf/kemalpasa-dessert-with-milk-turkish-and-middle-eastern-cuisine-desserts-ramadan-meal.jpg?s=612x612&w=0&k=20&c=TOD6Fh_C6hYXPbA1Y8yN0yfKOb8fa_YNvWY-SD2Gcs8=",
+mal:[
+"500 gram Kemalpaşa peyniri",
+    "2 su bardağı su",
+    "2 su bardağı toz şeker",
+    "1 çay kaşığı limon suyu",
+    "Servis için: fındık veya ceviz (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencereye su ve şekeri alın, şeker eriyene kadar karıştırarak kaynatın.",
+    "Kaynayan şerbete limon suyunu ekleyin.",
+    "Kemalpaşa peynirlerini şerbete ilave edin ve yaklaşık 10–15 dakika orta ateşte pişirin.",
+    "Tatlıyı servis kaselerine alın.",
+    "İsteğe bağlı olarak üzerine fındık veya ceviz serpiştirerek servis edin.",
+    "Soğuduktan sonra da servis edebilirsiniz."
+  ]
+},
+
+{
+ad:"İrmik Helvası",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1625738355/tr/foto%C4%9Fraf/turkish-semolina-dessert-helva-halva-with-almond-irmik-tatlisi.jpg?s=612x612&w=0&k=20&c=rSqlAeKMNtwNlXzRSMEck3BfvI40o_UoC64qNEi9Iuw=",
+mal:[
+"1 su bardağı irmik",
+    "1/2 su bardağı tereyağı veya margarin",
+    "1 su bardağı toz şeker",
+    "2 su bardağı su",
+    "1/4 su bardağı dövülmüş fındık veya ceviz (isteğe bağlı)",
+    "1 paket vanilin (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencereye tereyağını alın ve eritin.",
+    "İrmiği ekleyip orta ateşte rengi dönene kadar kavurun.",
+    "Su ve şekeri ekleyin, karıştırın ve kısık ateşte şerbeti çekene kadar pişirin.",
+    "Vanilin ve isteğe bağlı fındık veya cevizi ekleyin, karıştırın.",
+    "Helvayı ocaktan alın ve bir süre dinlendirdikten sonra servis edin.",
+    "Sıcak veya ılık olarak servis yapabilirsiniz."
+  ]
+},
+
+{
+ad:"Un Helvası",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1058085650/tr/foto%C4%9Fraf/geleneksel-t%C3%BCrk-tatl%C4%B1-irmik-helva-tahin-helva.jpg?s=612x612&w=0&k=20&c=hZx6hzdbzIJuDxGs9HskGPo0kJV0YyIQ1du6EArPwKA=",
+mal:[
+"1 su bardağı un",
+    "1/2 su bardağı tereyağı veya margarin",
+    "1 su bardağı toz şeker",
+    "1 su bardağı su",
+    "1 paket vanilin (isteğe bağlı)",
+    "1/4 su bardağı dövülmüş ceviz veya fındık (isteğe bağlı)"
+  ],
+  tar: [
+    "Tencereye tereyağını alın ve eritin.",
+    "Un ekleyip orta ateşte rengi dönene kadar sürekli karıştırarak kavurun.",
+    "Başka bir tencerede su ve şekeri kaynatıp şekerin erimesini sağlayın.",
+    "Kavrulmuş una kaynar şerbeti yavaş yavaş ekleyin ve hızlıca karıştırın.",
+    "Vanilin ve isteğe bağlı ceviz veya fındığı ekleyip karıştırın.",
+    "Helvayı ocaktan alın ve bir süre dinlendirdikten sonra servis edin.",
+    "Sıcak veya ılık olarak servis yapabilirsiniz."
+  ]
+},
+
+{
+ad:"Mozaik Pasta",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1365577598/tr/foto%C4%9Fraf/lazy-cake-or-mosaic-cake-homemade-no-bake-chocolate-biscuit-cake-on-a-wooden-table.jpg?s=612x612&w=0&k=20&c=Pfk8Puo1Fyq66k8CQR5gPNdNjiqfmezwj6kfTbldE0c=",
+mal:[
+"1 paket petibör bisküvi",
+    "3 yemek kaşığı kakao",
+    "1 su bardağı süt",
+    "1/2 su bardağı toz şeker",
+    "100 gram tereyağı",
+    "1 paket vanilin (isteğe bağlı)",
+    "Üzeri için: hindistan cevizi veya çikolata parçaları (isteğe bağlı)"
+  ],
+  tar: [
+    "Bisküvileri küçük küçük kırın.",
+    "Tencereye tereyağı, süt, kakao ve şekeri alın, karıştırarak orta ateşte eritin.",
+    "Vanilin ekleyin ve karıştırın.",
+    "Kırılmış bisküvileri karışıma ekleyip homojen bir şekilde karıştırın.",
+    "Karışımı streç film serili bir kaba alın ve bastırarak yayın.",
+    "Buzdolabında en az 2 saat dinlendirin.",
+    "Servis etmeden önce üzerini hindistan cevizi veya çikolata parçaları ile süsleyin.",
+    "Soğuk servis edin."
+  ]
+},
+
+{
+ad:"Cheesecake",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1146488934/tr/foto%C4%9Fraf/stawberry-cheesecake.jpg?s=612x612&w=0&k=20&c=1XqpbVAb2Qa-SHgcnZ7poJKft22_gCDpQECS1Sy7Ppo=",
+mal:[
+"200 gram bisküvi",
+    "100 gram tereyağı (eritilmiş)",
+    "400 gram krem peynir",
+    "1 su bardağı toz şeker",
+    "2 adet yumurta",
+    "1 paket vanilin",
+    "1 çay bardağı krema (isteğe bağlı)",
+    "Üzeri için: çilek, meyve sosu veya çikolata sosu"
+  ],
+  tar: [
+    "Bisküvileri rondodan geçirin veya ince dövün.",
+    "Eritilmiş tereyağını ekleyip karıştırın ve karışımı kelepçeli bir kek kalıbına bastırarak taban yapın.",
+    "Krem peynir ve şekeri mikserle pürüzsüz olana kadar çırpın.",
+    "Yumurtaları teker teker ekleyin ve çırpmaya devam edin.",
+    "Vanilin ve isteğe bağlı kremayı ekleyip karıştırın.",
+    "Karışımı bisküvi tabanının üzerine dökün.",
+    "Önceden ısıtılmış 160°C fırında yaklaşık 40–50 dakika pişirin.",
+    "Fırından aldıktan sonra soğumaya bırakın ve buzdolabında en az 2 saat dinlendirin.",
+    "Servis ederken üzerine çilek, meyve sosu veya çikolata sosu ile süsleyin."
+  ]
+},
+
+{
+ad:"Profiterol",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/484878472/tr/foto%C4%9Fraf/eclairs-with-cream-and-chocolate-frosting-on-a-plate-horizontal.jpg?s=612x612&w=0&k=20&c=D8VuJe2pkvEN9hMfGMgGUVilPxL2TXCOft_vKKWK5i4=",
+mal:[
+"1 su bardağı su",
+    "100 gram tereyağı",
+    "1 su bardağı un",
+    "3 adet yumurta",
+    "1/4 çay kaşığı tuz",
+    "Krema için:",
+    "2 su bardağı süt",
+    "3 yemek kaşığı un",
+    "3 yemek kaşığı toz şeker",
+    "1 paket vanilin",
+    "Üzeri için:",
+    "200 gram çikolata",
+    "1 yemek kaşığı tereyağı"
+  ],
+  tar: [
+    "Tencereye su ve tereyağını alın, kaynatın.",
+    "Un ve tuzu ekleyip karıştırarak hamuru toparlayın ve ocaktan alın.",
+    "Hamur ılıdıktan sonra yumurtaları teker teker ekleyip karıştırın.",
+    "Hamuru sıkma torbasına alın ve yağlı kağıt serili tepsiye küçük yuvarlaklar sıkın.",
+    "Önceden ısıtılmış 180°C fırında 25–30 dakika pişirin, fırın kapağını açmayın.",
+    "Krema için süt, un ve şekeri tencerede karıştırıp pişirin, vanilini ekleyin ve soğumaya bırakın.",
+    "Pişen profiterolleri ortadan kesip kremayı doldurun.",
+    "Çikolatayı ve tereyağını benmari usulü eritin ve profiterollerin üzerine dökün.",
+    "Buzdolabında biraz dinlendirdikten sonra servis edin."
+  ]
+},
+
+{
+ad:"Magnolia",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1607128085/tr/foto%C4%9Fraf/magnolia-dessert.jpg?s=612x612&w=0&k=20&c=8ou9134ENmLQZZ7B42op0TxTfgw2QJgmFZdCqukWE84=",
+mal:[
+"1 litre süt",
+    "1 su bardağı toz şeker",
+    "3 yemek kaşığı un",
+    "3 yemek kaşığı mısır nişastası",
+    "1 paket vanilin",
+    "2 su bardağı krema",
+    "1 paket hazır bisküvi veya kek",
+    "1 adet muz",
+    "Üzeri için: meyve dilimleri veya çikolata parçaları"
+  ],
+  tar: [
+    "Süt, şeker, un ve mısır nişastasını tencereye alın ve karıştırarak pişirin.",
+    "Kıvam alınca ocaktan alın, vanilini ekleyip karıştırın ve biraz ılımaya bırakın.",
+    "Kremayı ayrı bir kapta çırpın ve ılıyan muhallebiye ekleyip karıştırın.",
+    "Servis kaselerine bisküvi veya kek parçalarını yerleştirin.",
+    "Üzerine muhallebi ve kremalı karışımı dökün.",
+    "Muz dilimlerini veya sevdiğiniz meyveleri yerleştirin.",
+    "Buzdolabında en az 2 saat dinlendirin.",
+    "Soğuk olarak servis edin."
+  ]
+},
+
+{
+ad:"Trileçe",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1267246164/tr/foto%C4%9Fraf/tres-leches-t%C3%BCrk-usul%C3%BC-balkan-tatl%C4%B1trile%C3%A7e.jpg?s=612x612&w=0&k=20&c=neO66-kdFUFKlRBKcJSKp0yC9x1PXkJtIHki74XDgsk=",
+mal:[
+"4 adet yumurta",
+    "1 su bardağı toz şeker",
+    "1 su bardağı un",
+    "1 paket vanilin",
+    "1/2 su bardağı süt",
+    "1/2 su bardağı krema",
+    "1/2 su bardağı şekerli süt (şerbet için)",
+    "1/2 su bardağı süt (şerbet için)",
+    "Üzeri için: karamel sos veya çikolata sosu"
+  ],
+  tar: [
+    "Fırını 180°C’ye ısıtın.",
+    "Yumurtaları ve şekeri mikserle köpük köpük olana kadar çırpın.",
+    "Un ve vanilini ekleyip spatula ile karıştırın.",
+    "Karışımı yağlanmış fırın kabına dökün ve yaklaşık 25–30 dakika pişirin.",
+    "Fırından çıkarıp soğumaya bırakın.",
+    "Şerbet için süt ve şekerli sütü karıştırın ve tatlı soğukken kekin üzerine dökün.",
+    "Krema ve isteğe bağlı karamel sosu hazırlayın ve tatlının üzerine yayın.",
+    "Buzdolabında en az 2 saat dinlendirdikten sonra servis edin."
+  ]
+},
+
+{
+ad:"Waffle",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1350766928/tr/foto%C4%9Fraf/woman-pouring-chocolate-sauce-onto-tasty-homemade-waffles-closeup.jpg?s=612x612&w=0&k=20&c=23CALIiynT1nYZLQi-qay5PtcTRFTsMVKuUi7miA1zc=",
+mal:[
+"2 su bardağı un",
+    "2 yemek kaşığı toz şeker",
+    "1 paket kabartma tozu",
+    "1/2 çay kaşığı tuz",
+    "2 adet yumurta",
+    "1,5 su bardağı süt",
+    "1/4 su bardağı eritilmiş tereyağı veya sıvı yağ",
+    "1 paket vanilin (isteğe bağlı)",
+    "Üzeri için: taze meyve, çikolata sosu, dondurma veya bal"
+  ],
+  tar: [
+    "Kuru malzemeleri (un, şeker, kabartma tozu, tuz) bir kasede karıştırın.",
+    "Yumurta, süt ve eritilmiş tereyağını ayrı bir kasede çırpın.",
+    "Sıvı karışımı kuru malzemelere ekleyip pürüzsüz bir hamur elde edene kadar karıştırın.",
+    "Waffle makinesini ısıtın ve hafifçe yağlayın.",
+    "Hamuru makineye dökün ve pişirin (makinenin pişirme süresine göre).",
+    "Sıcak waffle’ları servis tabağına alın.",
+    "Üzerine taze meyve, çikolata sosu, dondurma veya bal ekleyerek servis edin."
+  ]
+},
+
+{
+ad:"Pankek",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1938207054/tr/foto%C4%9Fraf/close-up-of-woman-hand-pouring-maple-syrup-over-stack-of-pancakes.jpg?s=612x612&w=0&k=20&c=k0EtGk6LSl8GK7eUZfD4flJFKIznq3EL5iyBtcAngus=",
+mal:[
+"1 su bardağı un",
+    "1 yemek kaşığı toz şeker",
+    "1 çay kaşığı kabartma tozu",
+    "1/4 çay kaşığı tuz",
+    "1 adet yumurta",
+    "3/4 su bardağı süt",
+    "2 yemek kaşığı eritilmiş tereyağı veya sıvı yağ",
+    "Üzeri için: bal, reçel veya taze meyve"
+  ],
+  tar: [
+    "Un, şeker, kabartma tozu ve tuzu bir kasede karıştırın.",
+    "Başka bir kasede yumurta, süt ve tereyağını çırpın.",
+    "Sıvı karışımı kuru malzemelere ekleyip pürüzsüz bir hamur elde edene kadar karıştırın.",
+    "Teflon veya yapışmaz tavayı hafif yağlayın ve ısıtın.",
+    "Hamurdan kepçe yardımıyla tavaya dökün ve üzeri kabarcıklarla dolana kadar pişirin.",
+    "Tersini çevirip diğer tarafını da pişirin.",
+    "Sıcak pankekleri servis tabağına alın, üzerine bal, reçel veya taze meyve ekleyerek servis edin."
+  ]
+},
+
+{
+ad:"Krem Karamel",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1315922627/tr/foto%C4%9Fraf/beyaz-rustik-masada-tabakta-karamel-soslu-krem-karamel-puding.jpg?s=612x612&w=0&k=20&c=nADjgQVzWrpV796Hk5yYPImPFUcBhnxSG9mFSwXI0Oc=",
+mal:[
+"1 su bardağı toz şeker (karamel için)",
+    "1/4 su bardağı su (karamel için)",
+    "4 adet yumurta",
+    "1 kutu (200 ml) krema",
+    "2 su bardağı süt",
+    "1/2 su bardağı toz şeker (muhallebi için)",
+    "1 paket vanilin"
+  ],
+  tar: [
+    "Fırını 160°C’ye ısıtın.",
+    "Küçük bir tencereye 1 su bardağı şekeri ve 1/4 su bardağı suyu alın, karıştırmadan kısık ateşte eriyip altın rengi karamel elde edin.",
+    "Karameli kaselere veya küçük fırın kaplarına dökün ve eşit şekilde yayın.",
+    "Yumurtaları ve 1/2 su bardağı şekeri çırpın.",
+    "Süt ve kremayı ekleyip karıştırın, vanilini ilave edin.",
+    "Hazırladığınız karışımı karamelin üzerine dökün.",
+    "Kapları fırın tepsisine yerleştirin ve tepsiye sıcak su ekleyerek benmari usulü pişirin (yaklaşık 45–50 dakika).",
+    "Soğuduktan sonra buzdolabında birkaç saat dinlendirin.",
+    "Kaseleri ters çevirerek servis edin."
+  ]
+},
+
+{
+ad:"Supangle",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1468195696/tr/foto%C4%9Fraf/chocolate-pudding-supangle-or-chocolate-pudding-prepared-with-sugar-starch-milk-butter-and.jpg?s=612x612&w=0&k=20&c=MJV5ZQlLx77aX0vBttLHZAVnwstDmaUyhB8M_zrHocs=",
+mal:[
+"1 litre süt",
+    "1 su bardağı toz şeker",
+    "3 yemek kaşığı kakao",
+    "3 yemek kaşığı un",
+    "2 yemek kaşığı mısır nişastası",
+    "1 paket vanilin",
+    "100 gram bitter çikolata",
+    "Üzeri için: Hindistan cevizi, çikolata parçaları veya fındık (isteğe bağlı)"
+  ],
+  tar: [
+    "Süt, şeker, kakao, un ve mısır nişastasını tencereye alın ve sürekli karıştırarak pişirin.",
+    "Muhallebi kıvamına gelince ocaktan alın.",
+    "Vanilin ve çikolatayı ekleyip karıştırın, çikolata eriyene kadar karıştırmaya devam edin.",
+    "Hazırladığınız supangleyi servis kaselerine paylaştırın.",
+    "Oda sıcaklığına geldikten sonra buzdolabında 1–2 saat dinlendirin.",
+    "Servis ederken isteğe bağlı olarak üzerine hindistan cevizi, çikolata parçaları veya fındık serpin."
+  ]
+},
+
+{
+ad:"Şekerpare",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1224635226/tr/foto%C4%9Fraf/lezzetli-t%C3%BCrk-tatl%C4%B1-sekerpare.jpg?s=612x612&w=0&k=20&c=Ue-o-W90PofrleoCUi1Ou66l_VrL3URDEXbnuIKt1v0=",
+mal:[
+"125 gram tereyağı (oda sıcaklığında)",
+    "1/2 su bardağı sıvı yağ",
+    "1 çay bardağı irmik",
+    "1/2 su bardağı toz şeker",
+    "1 paket kabartma tozu",
+    "1 paket vanilin",
+    "2,5 – 3 su bardağı un",
+    "Şerbet için:",
+    "2 su bardağı toz şeker",
+    "2,5 su bardağı su",
+    "1 dilim limon"
+  ],
+  tar: [
+    "Şerbeti hazırlayın: Şeker ve suyu kaynatın, limon suyunu ekleyin ve soğumaya bırakın.",
+    "Tereyağı, sıvı yağ, irmik ve şekeri karıştırın.",
+    "Kabartma tozu, vanilin ve unu ekleyerek yumuşak bir hamur elde edin.",
+    "Hamurdan ceviz büyüklüğünde parçalar koparıp yuvarlayın ve yağlı tepsiye dizin.",
+    "Önceden ısıtılmış 170°C fırında üzeri hafif kızarana kadar yaklaşık 25–30 dakika pişirin.",
+    "Fırından çıkan sıcak şekerparelerin üzerine soğuk şerbeti dökün.",
+    "Şerbeti çekmesi için tatlıyı dinlendirin ve ardından servis edin."
+  ]
+},
+
+{
+ad:"Fırın Sütlaç",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/1188895844/tr/foto%C4%9Fraf/sutlac.jpg?s=612x612&w=0&k=20&c=d7DGV9UMm6OHIaty6o35v3Y0bLUKQxAXKVZsKyJJ-7g=",
+mal:[
+"1 litre süt",
+    "1/2 su bardağı pirinç",
+    "1 su bardağı toz şeker",
+    "1 paket vanilin",
+    "1 yemek kaşığı nişasta (isteğe bağlı, koyulaşması için)"
+  ],
+  tar: [
+    "Pirinçleri yıkayıp ılık suda 15-20 dakika bekletin.",
+    "Süt ve pirinci tencereye alın, pirinçler yumuşayana kadar kaynatın.",
+    "Şekeri ve vanilini ekleyip karıştırın, isteğe bağlı olarak nişasta ekleyip kıvam alana kadar pişirin.",
+    "Fırın kaplarını yağlayın ve sütlacı eşit şekilde paylaştırın.",
+    "Önceden ısıtılmış 200°C fırında üzeri hafif kızarana kadar pişirin (yaklaşık 15–20 dakika).",
+    "Fırından aldıktan sonra soğumaya bırakın, ardından buzdolabında birkaç saat dinlendirin.",
+    "Soğuk servis edin, isteğe bağlı olarak üzerine tarçın serpebilirsiniz."
+  ]
+},
+
+{
+ad:"Çikolatalı Brownie",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/689260420/tr/foto%C4%9Fraf/%C3%A7ikolata-sosu-ve-masan%C4%B1n-%C3%BCzerine-karamel-ile-lezzetli-ev-yap%C4%B1m%C4%B1-kek-se%C3%A7ici-odak.jpg?s=612x612&w=0&k=20&c=ii8HGwIo03MBnNjWYTBFoPYAAVDkSthoKe-GAaquMqY=",
+mal:[
+"200 gram bitter çikolata",
+    "150 gram tereyağı",
+    "1 su bardağı toz şeker",
+    "3 adet yumurta",
+    "1 paket vanilin",
+    "1/2 su bardağı un",
+    "1/4 su bardağı kakao",
+    "İsteğe bağlı: fındık veya ceviz"
+  ],
+  tar: [
+    "Fırını 180°C’ye ısıtın ve dikdörtgen fırın kabını yağlayın.",
+    "Çikolatayı ve tereyağını benmari usulü eritin ve karıştırın.",
+    "Şekeri ekleyip biraz karıştırın, ardından yumurtaları teker teker ekleyin ve çırpın.",
+    "Vanilin, un ve kakaoyu ekleyip spatula ile karıştırın, isteğe bağlı olarak fındık veya ceviz ekleyin.",
+    "Karışımı fırın kabına dökün ve önceden ısıtılmış fırında yaklaşık 25–30 dakika pişirin.",
+    "Fırından aldıktan sonra soğumaya bırakın ve dilimleyerek servis edin."
+  ]
+},
+
+{
+ad:"Meyveli Tart",
+kat:"Tatlı",
+res:"https://media.istockphoto.com/id/611625984/tr/foto%C4%9Fraf/delicious-raspberry-mini-tarts-on-dark-background.jpg?s=612x612&w=0&k=20&c=Jm8VXNh-XSXvPz9OvW2Le-anj70bcwrjbmHIyH0whFc=",
+mal:[
+"1 paket tart hamuru veya 250 gram hazır milföy hamuru",
+    "2 su bardağı süt",
+    "3 yemek kaşığı un",
+    "3 yemek kaşığı toz şeker",
+    "1 paket vanilin",
+    "1 yemek kaşığı tereyağı",
+    "Üzeri için: çilek, kivi, muz, böğürtlen veya sevdiğiniz diğer meyveler"
+  ],
+  tar: [
+    "Fırını 180°C’ye ısıtın ve tart kalıbını yağlayın.",
+    "Tart hamurunu kalıba yayın ve çatalla birkaç delik açın.",
+    "Hamuru ön pişirme için 10–15 dakika fırında pişirin.",
+    "Muhallebi için süt, un ve şekeri tencereye alın ve karıştırarak pişirin.",
+    "Kıvam alınca ocaktan alın, tereyağı ve vanilini ekleyin ve karıştırın.",
+    "Muhallebiyi önceden pişmiş tart tabanının üzerine dökün ve eşit şekilde yayın.",
+    "Üzerini dilimlenmiş meyvelerle süsleyin.",
+    "Buzdolabında biraz dinlendirdikten sonra servis edin."
+  ]
+},
+{
+ad:"Peynirli Poğaça",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1292587204/tr/foto%C4%9Fraf/t%C3%BCrk-pastas%C4%B1-lezzetli-pogaca-t%C3%BCrk-hamur-i%C5%9Fleri-pogaca-borek-acma-t%C3%BCrk-pastas%C4%B1.jpg?s=612x612&w=0&k=20&c=9eT_l_cSmJEgyoGATyOnci4Grw5UwdUq4x1QWHBDG4Q=",
+mal:[
+"3 su bardağı un",
+    "1/2 su bardağı sıvı yağ",
+    "1/2 su bardağı yoğurt",
+    "1 paket kabartma tozu",
+    "1 tatlı kaşığı tuz",
+    "1 adet yumurta (hamurun içine)",
+    "1 adet yumurta sarısı (üzeri için)",
+    "200 gram beyaz peynir",
+    "İsteğe bağlı: maydanoz veya dereotu"
+  ],
+  tar: [
+    "Un, kabartma tozu ve tuzu bir kaba alın, karıştırın.",
+    "Yoğurt, sıvı yağ ve yumurtayı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamurdan ceviz büyüklüğünde parçalar koparıp avuç içinde açın.",
+    "Peyniri ve isteğe bağlı maydanoz veya dereotunu içine koyup kapatın ve yuvarlayın.",
+    "Poğaçaları yağlı kağıt serili fırın tepsisine dizin.",
+    "Üzerlerine yumurta sarısı sürün.",
+    "Önceden ısıtılmış 180°C fırında yaklaşık 20–25 dakika altın rengi olana kadar pişirin.",
+    "Sıcak veya ılık servis edin."
+  ]
+},
+
+{
+ad:"Su Böreği",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1335478629/tr/foto%C4%9Fraf/turkish-cuisine-water-b%C3%B6rek.jpg?s=612x612&w=0&k=20&c=64SOuu0okGqgm_c2IZBAosCz4cfgVQ6U3yetGPQ9BJA=",
+mal:[
+"4 adet yufka",
+    "3 su bardağı su",
+    "2 adet yumurta",
+    "1/2 su bardağı sıvı yağ",
+    "200 gram beyaz peynir",
+    "1/2 demet maydanoz",
+    "Tuz"
+  ],
+  tar: [
+    "Beyaz peyniri ezin ve ince doğranmış maydanozu ekleyip karıştırın.",
+    "Yumurtaları çırpın, su ve sıvı yağı ekleyip karıştırın.",
+    "Geniş bir tepsiyi yağlayın ve bir yufkayı serin, üzerine hazırladığınız karışımdan dökün.",
+    "İkinci yufkayı üzerine serin, tekrar karışımdan dökün ve peynirli harcı yayın.",
+    "Kalan yufkaları aynı şekilde kat kat serin ve karışımı her katın üzerine dökün.",
+    "Önceden ısıtılmış 180°C fırında üzeri kızarana kadar yaklaşık 35–40 dakika pişirin.",
+    "Fırından aldıktan sonra biraz dinlendirin ve dilimleyerek servis edin."
+  ]
+},
+
+{
+ad:"Sigara Böreği",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1309349251/tr/foto%C4%9Fraf/%C3%BCnl%C3%BC-t%C3%BCrk-sigara-boregi-yeme%C4%9Fi.jpg?s=612x612&w=0&k=20&c=6vps0_uB5zn1uzTsn6NdyBKDe9zhK-XI9fwWVOYOvXE=",
+mal:[
+"3 adet yufka",
+    "200 gram beyaz peynir",
+    "1/2 demet maydanoz",
+    "1 adet yumurta (isteğe bağlı, kenarları yapıştırmak için)",
+    "Sıvı yağ (kızartmak için)"
+  ],
+  tar: [
+    "Beyaz peyniri ezin ve ince doğranmış maydanozu ekleyip karıştırın.",
+    "Yufkaları üçgen şeklinde kesin.",
+    "Her üçgenin geniş kenarına peynirli harçtan koyun.",
+    "Yufkayı sigara şeklinde sarın, kenarlarını yumurta ile hafifçe yapıştırabilirsiniz.",
+    "Tavaya sıvı yağı alın ve kızdırın.",
+    "Sigara böreklerini altın rengi olana kadar kızartın.",
+    "Kağıt havlu üzerine alarak fazla yağını süzdürün.",
+    "Sıcak servis edin."
+  ]
+},
+
+{
+ad:"Gözleme",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1208024930/tr/foto%C4%9Fraf/t%C3%BCrk-waffle-g%C3%B6zleme-g%C3%B6zleme.jpg?s=612x612&w=0&k=20&c=y8A3trMc2_W3wW99AZ1AuTDdhlxgz9kYnmS7BiSqQfE=",
+mal:[
+ "2 su bardağı un",
+    "1/2 su bardağı su",
+    "1/4 su bardağı sıvı yağ",
+    "1 çay kaşığı tuz",
+    "İç harç için:",
+    "200 gram beyaz peynir",
+    "1/2 demet maydanoz",
+    "İsteğe bağlı: ıspanak, patates veya kıyma"
+  ],
+  tar: [
+    "Un, tuz, su ve sıvı yağı bir kapta yoğurarak yumuşak bir hamur hazırlayın.",
+    "Hamuru 4–5 eşit bezeye bölün ve incecik açın.",
+    "İç harcı hazırlayın: beyaz peyniri ezin, ince doğranmış maydanoz ve isteğe bağlı malzemeleri ekleyin.",
+    "Hamurun yarısına iç harçtan yayın ve diğer yarısını kapatarak kenarlarını bastırın.",
+    "Teflon veya sac tavayı ısıtın ve gözlemeyi her iki tarafı altın rengi olana kadar pişirin.",
+    "Sıcak servis edin."
+  ]
+},
+
+{
+ad:"Lahmacun",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1596546088/tr/foto%C4%9Fraf/turkish-foods-turkish-pizza-lahmacun.jpg?s=612x612&w=0&k=20&c=_6scQMZfn-u2xSf55U50v9nCdaCaqYr4d6nq5Oster8=",
+mal:[
+"2 su bardağı un",
+    "1/2 su bardağı su",
+    "1 tatlı kaşığı tuz",
+    "1 tatlı kaşığı kuru maya (isteğe bağlı)",
+    "İç harç için:",
+    "250 gram kıyma",
+    "1 adet büyük boy soğan",
+    "2 adet domates",
+    "2 adet yeşil biber",
+    "1/2 demet maydanoz",
+    "1 çay kaşığı tuz",
+    "1 çay kaşığı karabiber",
+    "1 tatlı kaşığı biber salçası (isteğe bağlı)"
+  ],
+  tar: [
+    "Un, tuz ve mayayı karıştırıp suyu ekleyerek yumuşak bir hamur yoğurun ve üzerini örtüp 30 dakika mayalanmaya bırakın.",
+    "Soğan, domates ve biberleri ince ince doğrayın.",
+    "Doğranmış sebzeleri kıyma ile karıştırın, tuz, karabiber ve salçayı ekleyin.",
+    "Hamuru bezelere ayırın ve incecik açın.",
+    "Üzerine hazırladığınız kıymalı harcı eşit şekilde yayın.",
+    "Önceden ısıtılmış 200°C fırında veya sac tavada 10–12 dakika pişirin.",
+    "Sıcak olarak servis edin, yanında limon ve maydanoz ile sunabilirsiniz."
+  ]
+},
+
+{
+ad:"Pizza",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1442417585/tr/foto%C4%9Fraf/person-getting-a-piece-of-cheesy-pepperoni-pizza.jpg?s=612x612&w=0&k=20&c=VZgayMOMy8LvHdwLXbeO2H0yK2_1jlBGGWmS6yQYvEQ=",
+mal:[
+"2 su bardağı un",
+    "1/2 su bardağı su",
+    "1 tatlı kaşığı kuru maya",
+    "1 tatlı kaşığı tuz",
+    "1 yemek kaşığı zeytinyağı",
+    "Üzeri için:",
+    "1/2 su bardağı domates sosu",
+    "200 gram rendelenmiş mozzarella peyniri",
+    "İsteğe bağlı: sucuk, sosis, mantar, biber, zeytin, mısır, domates"
+  ],
+  tar: [
+    "Un, maya ve tuzu karıştırın, su ve zeytinyağını ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 30–45 dakika mayalanmaya bırakın.",
+    "Fırını 220°C’ye ısıtın.",
+    "Hamuru yağlı kağıt serili fırın tepsisine açın.",
+    "Üzerine domates sosunu yayın ve rendelenmiş peyniri serpin.",
+    "İstediğiniz malzemeleri ekleyin.",
+    "Önceden ısıtılmış fırında 15–20 dakika, kenarları altın rengi olana kadar pişirin.",
+    "Sıcak servis edin."
+  ]
+},
+
+{
+ad:"Açma",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1128557147/tr/foto%C4%9Fraf/t%C3%BCrk-pasta.jpg?s=612x612&w=0&k=20&c=omaaYDhlA4YbTuPL5NVu9Jw-PWhQpwZT41T-CnBhdTU=",
+mal:[
+"3 su bardağı un",
+    "1/2 su bardağı süt",
+    "1/4 su bardağı sıvı yağ",
+    "1/4 su bardağı yoğurt",
+    "1 adet yumurta (hamurun içine)",
+    "1 paket instant maya",
+    "1 tatlı kaşığı tuz",
+    "1 yemek kaşığı toz şeker",
+    "Üzeri için: yumurta sarısı ve susam"
+  ],
+  tar: [
+    "Sütü ılıklaştırın ve içine mayayı ve şekeri ekleyip 5 dakika bekletin.",
+    "Un, tuz, yoğurt ve yumurtayı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamurdan küçük parçalar koparıp uzun şeritler açın ve spiral şeklinde sarın.",
+    "Açmaları yağlı kağıt serili tepsiye dizin.",
+    "Üzerlerine yumurta sarısı sürüp susam serpin.",
+    "Önceden ısıtılmış 180°C fırında yaklaşık 20–25 dakika altın rengi olana kadar pişirin.",
+    "Sıcak veya ılık servis edin."
+  ]
+},
+
+{
+ad:"Simit",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/884811298/tr/foto%C4%9Fraf/do%C4%9Frama-kurulu-%C3%BCzerinde-simit.jpg?s=612x612&w=0&k=20&c=S1as7FZUYNIqhYfHNMJLw4GmNoab7QK3Dd8bd9iH0Tg=",
+mal:[
+"4 su bardağı un",
+    "1 su bardağı ılık su",
+    "1 paket instant maya",
+    "1 yemek kaşığı toz şeker",
+    "1 tatlı kaşığı tuz",
+    "1/4 su bardağı sıvı yağ",
+    "Üzeri için: pekmez ve susam"
+  ],
+  tar: [
+    "Ilık suya mayayı ve şekeri ekleyip 5 dakika bekletin.",
+    "Un ve tuzu karıştırın, mayalı suyu ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamurdan eşit parçalar koparıp uzun şeritler açın, uçlarını birleştirip halka şekli verin.",
+    "Halkaları önce pekmezli suya, sonra susama batırın.",
+    "Yağlı kağıt serili fırın tepsisine dizin.",
+    "Önceden ısıtılmış 200°C fırında 20–25 dakika altın rengi olana kadar pişirin.",
+    "Sıcak veya ılık servis edin."
+  ]
+},
+
+{
+ad:"Bazlama",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1152832578/tr/foto%C4%9Fraf/rustik-ah%C5%9Fap-arka-planda-geleneksel-pide-ekme%C4%9Fi.jpg?s=612x612&w=0&k=20&c=HD5V9_gaJsYhfiCEpwDuGjESNue2tP1ufYkEKnk3cY4=",
+mal:[
+"3 su bardağı un",
+    "1 su bardağı ılık su",
+    "1 paket instant maya",
+    "1 tatlı kaşığı tuz",
+    "1 tatlı kaşığı toz şeker",
+    "1 yemek kaşığı sıvı yağ"
+  ],
+  tar: [
+    "Ilık suya mayayı ve şekeri ekleyip 5 dakika bekletin.",
+    "Un ve tuzu karıştırın, mayalı su ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamurdan bezeler koparıp merdane ile yuvarlak şekilde açın.",
+    "Teflon tavayı ısıtın ve açtığınız hamurları orta ateşte her iki tarafı altın rengi olana kadar pişirin.",
+    "Sıcak servis edin."
+  ]
+},
+
+{
+ad:"Katmer",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1649050903/tr/foto%C4%9Fraf/delicious-turkish-traditional-dessert-katmer-from-gaziantep-green-pistachio.jpg?s=612x612&w=0&k=20&c=ssDGmyB2MC4kFQ-XRRtYwImEnPEk77oX3LNLTq1jKxg=",
+mal:[
+"2 su bardağı un",
+    "1/2 su bardağı su",
+    "1/4 su bardağı sıvı yağ",
+    "1 tatlı kaşığı tuz",
+    "İç harç için:",
+    "200 gram beyaz peynir",
+    "1/2 çay bardağı ince çekilmiş ceviz",
+    "1 yemek kaşığı toz şeker",
+    "Üzeri için: tereyağı"
+  ],
+  tar: [
+    "Un, tuz ve sıvı yağı karıştırıp suyu ekleyerek yumuşak bir hamur yoğurun.",
+    "Hamuru 20–30 dakika dinlendirin.",
+    "Hamurdan bezeler koparıp merdane ile ince açın.",
+    "Beyaz peynir, ceviz ve şekeri karıştırarak harç hazırlayın.",
+    "Açtığınız hamurun üzerine harcı yayın ve hamuru rulo şeklinde sarın, ardından katlayın.",
+    "Teflon tavada veya yağlı tavada her iki tarafını altın rengi olana kadar pişirin.",
+    "Üzerine tereyağı sürerek sıcak servis edin."
+  ]
+},
+
+{
+ad:"Boyoz",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1272477213/tr/foto%C4%9Fraf/geleneksel-f%C4%B1r%C4%B1n-simit.jpg?s=612x612&w=0&k=20&c=YCUTQeiHS3uio-Kacj47hDeUWsZKFJk4-hzwAHXZ3UA=",
+mal:[
+"3 su bardağı un",
+    "1/2 su bardağı sıvı yağ",
+    "1/2 su bardağı su",
+    "1 tatlı kaşığı tuz",
+    "1 paket instant maya",
+    "İsteğe bağlı: çörek otu veya susam"
+  ],
+  tar: [
+    "Un, tuz ve mayayı karıştırın, su ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat dinlendirin.",
+    "Hamurdan bezeler koparıp merdane ile açın, içini yağlayıp katlayın ve rulo yapın.",
+    "Ruloları tepsiye dizip üzerine isteğe bağlı çörek otu veya susam serpin.",
+    "Önceden ısıtılmış 180°C fırında yaklaşık 25–30 dakika altın rengi olana kadar pişirin.",
+    "Sıcak servis edin."
+  ]
+},
+
+{
+ad:"Çörek",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1320526046/tr/foto%C4%9Fraf/dereotu-ve-peynirli-hamur-i%C5%9Fi.jpg?s=612x612&w=0&k=20&c=XFoU6cN-M37GFJMtXtNcP56dm5ZZjzQvOhP9hG7df7I=",
+mal:[
+"3 su bardağı un",
+    "1/2 su bardağı süt",
+    "1/4 su bardağı sıvı yağ",
+    "1/4 su bardağı yoğurt",
+    "1 adet yumurta (hamurun içine)",
+    "1 paket instant maya",
+    "1 yemek kaşığı toz şeker",
+    "1 tatlı kaşığı tuz",
+    "Üzeri için: yumurta sarısı ve susam veya çörek otu"
+  ],
+  tar: [
+    "Ilık süt, maya ve şekeri karıştırıp 5 dakika bekletin.",
+    "Un, tuz, yoğurt, sıvı yağ ve yumurtayı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamurdan bezeler koparıp istediğiniz şekilde şekil verin (yuvarlak, uzun veya örgü).",
+    "Tepsiye dizip üzerlerine yumurta sarısı sürün ve susam veya çörek otu serpin.",
+    "Önceden ısıtılmış 180°C fırında 20–25 dakika altın rengi olana kadar pişirin.",
+    "Sıcak veya ılık servis edin."
+  ]
+},
+
+{
+ad:"Kete",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1133208307/tr/foto%C4%9Fraf/kete-geleneksel-t%C3%BCrk-pastane.jpg?s=612x612&w=0&k=20&c=yxzBJPY6ym7_efNBnSGCMQYkgf8tGnCsF4OMdKnXDRw=",
+mal:[
+"3 su bardağı un",
+    "1/2 su bardağı sıvı yağ",
+    "1/2 su bardağı yoğurt",
+    "1 paket instant maya",
+    "1 tatlı kaşığı tuz",
+    "1 tatlı kaşığı toz şeker",
+    "İç harç için: 100 gram tereyağı ve isteğe bağlı ceviz"
+  ],
+  tar: [
+    "Un, tuz ve şekeri karıştırın, mayayı yoğurt ve sıvı yağ ile karıştırarak hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 30 dakika dinlendirin.",
+    "Hamurdan bezeler koparıp merdane ile açın ve iç harcı üzerine yayın.",
+    "Hamuru rulo şeklinde sarın ve istediğiniz şekilde tepsiye yerleştirin.",
+    "Üzerine tereyağı sürün ve isteğe bağlı olarak ceviz serpin.",
+    "Önceden ısıtılmış 180°C fırında 25–30 dakika altın rengi olana kadar pişirin.",
+    "Sıcak servis edin."
+  ]
+},
+
+{
+ad:"Pişi",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1357752576/tr/foto%C4%9Fraf/deep-fried-dough.jpg?s=612x612&w=0&k=20&c=INAQ85yTAObDOy53PsXjO84Y4siczQENPJM0zFLyPiM=",
+mal:[
+"3 su bardağı un",
+    "1 su bardağı ılık su",
+    "1/2 su bardağı yoğurt",
+    "1/4 su bardağı sıvı yağ",
+    "1 paket instant maya",
+    "1 tatlı kaşığı toz şeker",
+    "1 tatlı kaşığı tuz",
+    "Kızartmak için sıvı yağ"
+  ],
+  tar: [
+    "Ilık su, maya ve şekeri karıştırıp 5 dakika bekletin.",
+    "Un ve tuzu karıştırın, yoğurt ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamurdan bezeler koparıp merdane ile açın.",
+    "Kızgın yağda her iki tarafı altın rengi olana kadar kızartın.",
+    "Kağıt havlu üzerine alarak fazla yağını süzdürün.",
+    "Sıcak servis edin, isteğe bağlı olarak peynir veya reçel ile tüketebilirsiniz."
+  ]
+},
+
+{
+ad:"Börek",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1320041171/tr/foto%C4%9Fraf/peynir-b%C3%B6re%C4%9Fi-b%C3%B6rek.jpg?s=612x612&w=0&k=20&c=HJxN8QiATN_uQepfsZEVFMtidWp1i0RYYKdUSjWNTGQ=",
+mal:[
+"3 adet yufka",
+    "200 gram beyaz peynir",
+    "1/2 demet maydanoz",
+    "1/2 su bardağı sıvı yağ",
+    "1/2 su bardağı süt",
+    "1 adet yumurta",
+    "İsteğe bağlı: kıyma, ıspanak veya patates"
+  ],
+  tar: [
+    "Beyaz peyniri ezin ve ince doğranmış maydanozu ekleyin.",
+    "Yufkaları tezgaha serin ve her bir yufkayı 3 eşit parçaya bölün.",
+    "Yufkaların üzerine süt ve sıvı yağ karışımından sürün.",
+    "Hazırladığınız iç harçtan yufkaların geniş kenarına koyun ve rulo şeklinde sarın.",
+    "Yağlı kağıt serili fırın tepsisine dizin.",
+    "Üzerine yumurta sarısı sürün.",
+    "Önceden ısıtılmış 180°C fırında 25–30 dakika altın rengi olana kadar pişirin.",
+    "Sıcak servis edin."
+  ]
+},
+
+{
+ad:"Krep",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/2015930117/tr/foto%C4%9Fraf/stack-of-traditional-russian-pancakes-blini-on-gray-background-with-copy-space-homemade.jpg?s=612x612&w=0&k=20&c=UTcZMwWERGMUJtpmcUxyZ_Es_6i1A96BkdcydoEOOlg=",
+mal:[
+"1 su bardağı un",
+    "1 su bardağı süt",
+    "1 adet yumurta",
+    "1 yemek kaşığı sıvı yağ",
+    "1 tutam tuz",
+    "İsteğe bağlı: 1 yemek kaşığı toz şeker (tatlı krepler için)"
+  ],
+  tar: [
+    "Un, süt, yumurta, tuz ve isteğe bağlı şekeri bir kaba alın ve pürüzsüz bir hamur olana kadar çırpın.",
+    "Teflon veya yapışmaz tavayı ısıtın ve biraz sıvı yağ sürün.",
+    "Hamurdan kepçe ile alıp tavaya dökün ve tavayı hafifçe eğerek hamurun yayılmasını sağlayın.",
+    "Orta ateşte altın rengi olana kadar pişirin, ardından spatula ile çevirip diğer tarafını da pişirin.",
+    "Tüm hamur bitene kadar aynı işlemi tekrarlayın.",
+    "Sıcak servis edin, isteğe bağlı olarak bal, reçel, çikolata veya meyve ile servis yapabilirsiniz."
+  ]
+},
+
+{
+ad:"Pankek (Tuzlu)",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1189107152/tr/foto%C4%9Fraf/tuzlu-krepler.jpg?s=612x612&w=0&k=20&c=5yc28h8u0Ti36OJz2r_UaPKoWylczprto79TneJUf5Y=",
+mal:[
+"1 su bardağı un",
+    "1 su bardağı süt",
+    "1 adet yumurta",
+    "1 yemek kaşığı sıvı yağ",
+    "1 tutam tuz",
+    "İsteğe bağlı: ince doğranmış peynir, maydanoz veya zeytin"
+  ],
+  tar: [
+    "Un, süt, yumurta, tuz ve isteğe bağlı malzemeleri bir kapta pürüzsüz olana kadar çırpın.",
+    "Teflon veya yapışmaz tavayı ısıtın ve biraz sıvı yağ sürün.",
+    "Hamurdan kepçe ile alıp tavaya dökün ve orta ateşte altın rengi olana kadar pişirin.",
+    "Pancakeyi spatula ile çevirip diğer tarafını da pişirin.",
+    "Tüm hamur bitene kadar aynı işlemi tekrarlayın.",
+    "Sıcak servis edin, isteğe bağlı olarak peynir veya sebzelerle servis yapabilirsiniz."
+  ]
+},
+
+{
+ad:"Çörek Otlu Kurabiye",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1498467875/tr/foto%C4%9Fraf/traditional-herb-cookies-handmade-cookies-made-with-black-cumin-are-from-turkish-cuisine.jpg?s=612x612&w=0&k=20&c=YlLwYZuRf4-VJ_97TZA5KWe0ImPb7PEwgQ8LMR_V7O0=",
+mal:[
+"2 su bardağı un",
+    "125 gram tereyağı (oda sıcaklığında)",
+    "1/2 su bardağı pudra şekeri",
+    "1 paket vanilin",
+    "1/2 tatlı kaşığı kabartma tozu",
+    "1 yemek kaşığı çörek otu",
+    "1 yumurta sarısı (üzeri için)"
+  ],
+  tar: [
+    "Tereyağı ve pudra şekerini karıştırıp krema kıvamına getirin.",
+    "Vanilin, kabartma tozu ve unu ekleyip yumuşak bir hamur yoğurun.",
+    "Hamurdan ceviz büyüklüğünde parçalar koparıp yuvarlayın ve yağlı kağıt serili fırın tepsisine dizin.",
+    "Üzerlerine yumurta sarısı sürün ve çörek otu serpin.",
+    "Önceden ısıtılmış 180°C fırında yaklaşık 15–20 dakika altın rengi olana kadar pişirin.",
+    "Soğuduktan sonra servis edin."
+  ]
+},
+
+{
+ad:"Galeta",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1365595650/tr/foto%C4%9Fraf/crispy-bread-sticks-with-salt-and-rosemary.jpg?s=612x612&w=0&k=20&c=b2QCfaDTZJnVJLxB3kfm-BXDyVuMlqWGdWHi1k2mfbg=",
+mal:[
+"2 su bardağı un",
+    "1/2 su bardağı su",
+    "1/4 su bardağı sıvı yağ",
+    "1 tatlı kaşığı tuz",
+    "1 tatlı kaşığı toz şeker",
+    "1 paket kabartma tozu"
+  ],
+  tar: [
+    "Un, tuz, toz şeker ve kabartma tozunu bir kapta karıştırın.",
+    "Su ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamurdan küçük parçalar koparıp yuvarlayın ve yağlı kağıt serili fırın tepsisine dizin.",
+    "İstediğiniz şekli verin ve üzerine çatalla hafifçe bastırın.",
+    "Önceden ısıtılmış 180°C fırında yaklaşık 15–20 dakika altın rengi olana kadar pişirin.",
+    "Soğuduktan sonra servis edin veya saklayın."
+  ]
+},
+
+{
+ad:"Mini Sandviç Ekmeği",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1337674948/tr/foto%C4%9Fraf/slices-of-white-bread-with-brown-bread-in-a-small-wicker-basket.jpg?s=612x612&w=0&k=20&c=3r-pdPacFPvvf6wqp3CrVgtfa8CTzNV9TGQJPUBicYs=",
+mal:[
+"3 su bardağı un",
+    "1 su bardağı ılık süt",
+    "1/2 su bardağı ılık su",
+    "1 paket instant maya",
+    "1 tatlı kaşığı toz şeker",
+    "1 tatlı kaşığı tuz",
+    "2 yemek kaşığı sıvı yağ",
+    "Üzeri için: susam veya çörek otu"
+  ],
+  tar: [
+    "Ilık süt ve suya mayayı ve şekeri ekleyip 5 dakika bekletin.",
+    "Un ve tuzu karıştırın, mayalı karışımı ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamurdan küçük bezeler koparıp yuvarlayın ve yağlı kağıt serili tepsiye dizin.",
+    "Üzerine susam veya çörek otu serpin.",
+    "Önceden ısıtılmış 180°C fırında 20–25 dakika altın rengi olana kadar pişirin.",
+    "Soğuduktan sonra kesip sandviç olarak kullanabilirsiniz."
+  ]
+},
+
+{
+ad:"Ekmek",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1166268443/tr/foto%C4%9Fraf/ev-yap%C4%B1m%C4%B1-besleyici-ekmek-dilimleri.jpg?s=612x612&w=0&k=20&c=za9ilTozYLWY4Y3kWzqrPWYJRNiVVvxkBGqmSQ_gMcc=",
+mal:[
+"4 su bardağı un",
+    "1,5 su bardağı ılık su",
+    "1 paket instant maya",
+    "1 tatlı kaşığı tuz",
+    "1 tatlı kaşığı toz şeker",
+    "2 yemek kaşığı sıvı yağ"
+  ],
+  tar: [
+    "Ilık suya mayayı ve şekeri ekleyip 5–10 dakika bekletin.",
+    "Un ve tuzu karıştırın, mayalı su ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamuru tepsiye veya ekmek kalıbına şekil vererek yerleştirin.",
+    "Üzerine hafifçe un serpebilirsiniz.",
+    "Önceden ısıtılmış 200°C fırında 30–35 dakika altın rengi olana kadar pişirin.",
+    "Fırından aldıktan sonra soğumaya bırakın ve dilimleyerek servis edin."
+  ]
+},
+
+{
+ad:"Ramazan Pidesi",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1387577416/tr/foto%C4%9Fraf/ramadan-pitas-in-the-basket-freshly-baked-bread-and-pita-breads.jpg?s=612x612&w=0&k=20&c=PyoUCc1j3r54ZFPqpz6Veo6CyznZuTZ0kglkRurHo-s=",
+mal:[
+"4 su bardağı un",
+    "1,5 su bardağı ılık su",
+    "1 paket instant maya",
+    "1 tatlı kaşığı toz şeker",
+    "1 tatlı kaşığı tuz",
+    "2 yemek kaşığı sıvı yağ",
+    "Üzeri için: 1 yumurta sarısı ve susam / çörek otu"
+  ],
+  tar: [
+    "Ilık suya mayayı ve şekeri ekleyip 5–10 dakika bekletin.",
+    "Un ve tuzu karıştırın, mayalı su ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamuru tepsiye alıp yuvarlak şekilde açın, üzerine yumurta sarısı sürün.",
+    "Üzerini parmak ucu ile bastırarak tipik pide desenini oluşturun.",
+    "Susam veya çörek otu serpin.",
+    "Önceden ısıtılmış 200°C fırında 25–30 dakika altın rengi olana kadar pişirin.",
+    "Fırından aldıktan sonra sıcak servis edin."
+  ]
+},
+
+{
+ad:"Çörek Ekmeği",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/931231670/tr/foto%C4%9Fraf/ev-yap%C4%B1m%C4%B1-hamburger-f%C4%B1r%C4%B1nda-ile-tohum-pi%C5%9Fmi%C5%9F-olan-susam-serpilir-rulo.jpg?s=612x612&w=0&k=20&c=JMKrsr-aYsXlk092u3ZhKVdPu_gh8OW0erOr__R5pOA=",
+mal:[
+"4 su bardağı un",
+    "1 su bardağı ılık süt",
+    "1/2 su bardağı ılık su",
+    "1 paket instant maya",
+    "1 tatlı kaşığı toz şeker",
+    "1 tatlı kaşığı tuz",
+    "1/4 su bardağı sıvı yağ",
+    "Üzeri için: yumurta sarısı ve çörek otu"
+  ],
+  tar: [
+    "Ilık süt ve suya mayayı ve şekeri ekleyip 5–10 dakika bekletin.",
+    "Un ve tuzu karıştırın, mayalı karışımı ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 1 saat mayalanmaya bırakın.",
+    "Hamuru tepsiye alıp yuvarlak veya uzun şekilde açın.",
+    "Üzerine yumurta sarısı sürün ve çörek otu serpin.",
+    "Önceden ısıtılmış 180–200°C fırında 25–30 dakika altın rengi olana kadar pişirin.",
+    "Fırından aldıktan sonra soğumaya bırakın ve dilimleyerek servis edin."
+  ]
+},
+
+{
+ad:"Mini Kruvasan",
+kat:"Hamur",
+res:"https://media.istockphoto.com/id/1134871834/tr/foto%C4%9Fraf/ah%C5%9Fap-tepsi-%C3%BCzerinde-ev-yap%C4%B1m%C4%B1-tereya%C4%9F%C4%B1-kruvasanlar.jpg?s=612x612&w=0&k=20&c=77oXDbIc_zimsayMYlw23a_GKfGyRnOU-HrbIYUqWck=",
+mal:[
+"2 su bardağı un",
+    "1/2 su bardağı süt",
+    "1/4 su bardağı sıvı yağ",
+    "1 yemek kaşığı toz şeker",
+    "1 tatlı kaşığı instant maya",
+    "1/2 tatlı kaşığı tuz",
+    "İç harç için: 50 gram tereyağı",
+    "Üzeri için: 1 yumurta sarısı"
+  ],
+  tar: [
+    "Ilık süt, maya ve şekeri karıştırıp 5 dakika bekletin.",
+    "Un ve tuzu karıştırın, mayalı süt ve sıvı yağı ekleyip yumuşak bir hamur yoğurun.",
+    "Hamuru streç filmle kapatıp 30 dakika mayalanmaya bırakın.",
+    "Hamuru açın ve üçgen parçalar halinde kesin.",
+    "Her üçgenin geniş kısmına tereyağı sürüp rulo şeklinde sarın.",
+    "Yağlı kağıt serili tepsiye dizin, üzerlerine yumurta sarısı sürün.",
+    "Önceden ısıtılmış 180°C fırında 15–20 dakika altın rengi olana kadar pişirin.",
+    "Sıcak veya ılık servis edin."
+  ]
+}
+
+
+
+
+];
+
+function filtre(kat){
+if(kat==""){
+kartYaz(tarifler);
+}else{
+kartYaz(tarifler.filter(t=>t.kat==kat));
+}
+}
+
+
+
+function kartYaz(liste){
+document.getElementById("sonuc").innerHTML = liste.map((t,i) => `
+<div class="card" onclick="toggle(${i})">
+<img src="${t.res}">
+<h2>${t.ad}</h2>
+
+<div class="detay" id="detay${i}">
+<h3>Malzemeler</h3>
+<ul>${t.mal.map(m=>`<li>${m}</li>`).join("")}</ul>
+
+<h3>Tarif</h3>
+<p>${t.tar}</p>
+</div>
+
+</div>`).join("");
+}
+function toggle(id){
+const detay = document.getElementById("detay"+id);
+detay.style.display = detay.style.display === "block" ? "none" : "block";
+}
+
+
+</script>
+
+</body>
+</html>
